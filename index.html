@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080912">
-<title>vxra.de | Grupo VeXora Guatemala</title>
+<title>vxra.de | Link Shortener</title>
 <style>
 :root{--bg:#080912;--purple:#9565ff;--cyan:#35d9f5;--silver:#eef1fb;--muted:#9da5bc;--line:#383652}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 15% 10%,#39205e 0,transparent 34%),radial-gradient(ellipse at 90% 85%,#064052 0,transparent 32%),linear-gradient(145deg,#070811,#101222 55%,#070912);color:var(--silver);font-family:Inter,Segoe UI,Arial,sans-serif}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#8b5cf610 1px,transparent 1px),linear-gradient(90deg,#36d9f510 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
 .panel{position:relative;width:min(100%,560px);padding:30px;border:1px solid #8b7cc34d;border-radius:25px;background:linear-gradient(145deg,#17192bed,#0d1020f5);box-shadow:0 25px 90px #000b,0 0 40px #713be51c,inset 0 1px #ffffff12;text-align:center;overflow:hidden}
 .panel:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);box-shadow:0 0 18px var(--cyan)}
-.brand{display:flex;justify-content:center;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid #a78bfa;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;background:linear-gradient(135deg,#713be5,#0c9ab8);box-shadow:0 0 24px #7c3aed66;transform:skew(-7deg)}
+.brand{display:flex;justify-content:center;align-items:center;gap:12px}.brand-logo{width:48px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 0 13px #8b5cf655)}
 .logo{font-size:38px;letter-spacing:-2px;font-weight:950;color:#f5f6ff;text-shadow:0 0 20px #8b5cf655}.logo span{color:var(--cyan)}
 .sub{font-size:10px;letter-spacing:2.7px;color:#b6bdd2;margin-top:10px}.tag{display:inline-block;margin-top:17px;padding:7px 12px;border:1px solid #8b5cf666;border-radius:30px;color:#c9b8ff;background:#8b5cf614;font-size:10px;letter-spacing:1.5px}
 h1{font-size:25px;margin:25px 0 8px;color:white;letter-spacing:-.5px}.desc{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 22px}
@@ -31,12 +31,12 @@ button:hover{transform:translateY(-1px);filter:brightness(1.12)}button.secondary
 .count{font-size:46px;color:white;font-weight:900;text-shadow:0 0 24px #36d9f577}.small{font-size:12px;color:var(--muted)}
 .footer{margin-top:24px;color:#747d98;font-size:10px;letter-spacing:1px}.footer b{color:#b7a4ff}
 .hidden{display:none!important}
-@media(max-width:440px){.panel{padding:25px 19px}.logo{font-size:34px}h1{font-size:22px}.row{grid-template-columns:1fr}.result-actions{grid-template-columns:1fr}}
+@media(max-width:440px){.panel{padding:25px 19px}.brand-logo{width:42px;height:42px}.logo{font-size:34px}h1{font-size:22px}.row{grid-template-columns:1fr}.result-actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main class="panel">
-  <div class="brand"><div class="mark">V</div><div class="logo">vxra<span>.</span>de</div></div>
+  <div class="brand"><img class="brand-logo" src="https://cdn.jsdelivr.net/gh/grupovexora/vxra.de@3caac121f0902bc740c52cd8e16d82d0fad8c86d/file_0000000055a8822f865441a59d8b0f0e.png" alt="Logo de VXRA" width="48" height="48"><div class="logo">vxra<span>.</span>de</div></div>
   <div class="sub">GRUPO VEXORA GUATEMALA</div>
   <div class="tag">LINK DELIVERY SYSTEM</div>
 
@@ -89,6 +89,8 @@ button:hover{transform:translateY(-1px);filter:brightness(1.12)}button.secondary
 <script>
 const $=id=>document.getElementById(id);
 const creator=$('creator'),gate=$('gate'),loading=$('loading');
+const brandLogo=document.querySelector('.brand-logo');
+if(brandLogo) brandLogo.addEventListener('error',()=>{brandLogo.style.display='none'},{once:true});
 const enc=new TextEncoder(),dec=new TextDecoder();
 function validHttp(value){try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}}
 function b64url(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
