@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080912">
+<title>vxra.de | Grupo VeXora Guatemala</title>
+<style>
+:root{--bg:#080912;--purple:#9565ff;--cyan:#35d9f5;--silver:#eef1fb;--muted:#9da5bc;--line:#383652}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 15% 10%,#39205e 0,transparent 34%),radial-gradient(ellipse at 90% 85%,#064052 0,transparent 32%),linear-gradient(145deg,#070811,#101222 55%,#070912);color:var(--silver);font-family:Inter,Segoe UI,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#8b5cf610 1px,transparent 1px),linear-gradient(90deg,#36d9f510 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.panel{position:relative;width:min(100%,560px);padding:30px;border:1px solid #8b7cc34d;border-radius:25px;background:linear-gradient(145deg,#17192bed,#0d1020f5);box-shadow:0 25px 90px #000b,0 0 40px #713be51c,inset 0 1px #ffffff12;text-align:center;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);box-shadow:0 0 18px var(--cyan)}
+.brand{display:flex;justify-content:center;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid #a78bfa;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;background:linear-gradient(135deg,#713be5,#0c9ab8);box-shadow:0 0 24px #7c3aed66;transform:skew(-7deg)}
+.logo{font-size:38px;letter-spacing:-2px;font-weight:950;color:#f5f6ff;text-shadow:0 0 20px #8b5cf655}.logo span{color:var(--cyan)}
+.sub{font-size:10px;letter-spacing:2.7px;color:#b6bdd2;margin-top:10px}.tag{display:inline-block;margin-top:17px;padding:7px 12px;border:1px solid #8b5cf666;border-radius:30px;color:#c9b8ff;background:#8b5cf614;font-size:10px;letter-spacing:1.5px}
+h1{font-size:25px;margin:25px 0 8px;color:white;letter-spacing:-.5px}.desc{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 22px}
+label{display:block;text-align:left;font-size:11px;font-weight:700;letter-spacing:.6px;color:#dce2f2;margin:15px 0 7px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #44415f;background:#090b16;color:white;font-size:14px;outline:none;transition:.2s;min-width:0}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #36d9f51a}
+.alias-wrap{display:flex;align-items:center;border:1px solid #44415f;border-radius:12px;background:#090b16;overflow:hidden}.alias-wrap:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #36d9f51a}.alias-wrap span{padding-left:13px;color:var(--cyan);font-size:13px;white-space:nowrap}.alias-wrap input{border:0;background:transparent;box-shadow:none!important;padding-left:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.hint{margin:6px 0 0;text-align:left;color:#858da7;font-size:11px;line-height:1.4}
+.password-toggle{display:flex;align-items:center;gap:9px;text-align:left;color:#c7cce0;font-size:12px;margin-top:16px}.password-toggle input{width:17px;height:17px;accent-color:var(--purple)}
+.password-area{display:none}.password-area.show{display:block}
+button{width:100%;margin-top:17px;padding:14px;border:0;border-radius:12px;background:linear-gradient(100deg,#713be5,#247fc5 58%,#25c4d8);color:white;font-size:13px;font-weight:850;letter-spacing:.4px;cursor:pointer;box-shadow:0 8px 26px #2769c744;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-1px);filter:brightness(1.12)}button.secondary{background:#25283b;border:1px solid #55506e;box-shadow:none}
+.result{display:none;text-align:left;margin-top:20px;padding:15px;border-radius:13px;background:#090b16;border:1px solid #36d9f555;overflow-wrap:anywhere}.result a{color:var(--cyan);font-size:13px}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result-actions button{font-size:11px}
+.notice{display:none;margin-top:13px;padding:11px;border-radius:10px;background:#351b2a;border:1px solid #a94e78;color:#ffd7e5;font-size:12px;text-align:left;line-height:1.45}
+.loading{display:none}.ring{width:82px;height:82px;border-radius:50%;border:3px solid #ffffff12;border-top-color:var(--cyan);border-right-color:var(--purple);margin:30px auto 20px;animation:spin .9s linear infinite;box-shadow:0 0 28px #6d4cdb38}@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:5px;border-radius:10px;background:#ffffff12;overflow:hidden;margin:20px 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));box-shadow:0 0 12px var(--cyan);animation:fill 5s linear forwards}@keyframes fill{to{width:100%}}
+.count{font-size:46px;color:white;font-weight:900;text-shadow:0 0 24px #36d9f577}.small{font-size:12px;color:var(--muted)}
+.footer{margin-top:24px;color:#747d98;font-size:10px;letter-spacing:1px}.footer b{color:#b7a4ff}
+.hidden{display:none!important}
+@media(max-width:440px){.panel{padding:25px 19px}.logo{font-size:34px}h1{font-size:22px}.row{grid-template-columns:1fr}.result-actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="panel">
+  <div class="brand"><div class="mark">V</div><div class="logo">vxra<span>.</span>de</div></div>
+  <div class="sub">GRUPO VEXORA GUATEMALA</div>
+  <div class="tag">LINK DELIVERY SYSTEM</div>
+
+  <section id="creator">
+    <h1>Conecta. Comparte. Protege.</h1>
+    <p class="desc">Crea enlaces personalizados y, si lo deseas, protégelos con contraseña.</p>
+    <form id="form">
+      <label for="destination">ENLACE DE DESTINO</label>
+      <input id="destination" type="url" placeholder="https://ejemplo.com/tu-enlace" required>
+      <label for="alias">ALIAS PERSONALIZADO</label>
+      <div class="alias-wrap"><span>vxra.de/</span><input id="alias" type="text" placeholder="mi-enlace" maxlength="40" autocomplete="off" pattern="[A-Za-z0-9_-]{2,40}" required></div>
+      <p class="hint">2–40 caracteres: letras, números, guion o guion bajo.</p>
+      <label class="password-toggle"><input type="checkbox" id="protect"> Proteger este enlace con contraseña</label>
+      <div class="password-area" id="passwordArea">
+        <label for="password">CONTRASEÑA DE ACCESO</label>
+        <input id="password" type="password" placeholder="Crea una contraseña (mínimo 8 caracteres)" minlength="8" autocomplete="new-password">
+        <p class="hint">Comparte la contraseña por otro medio, no junto al enlace.</p>
+      </div>
+      <button type="submit">⚡ GENERAR ENLACE</button>
+    </form>
+    <div class="result" id="result">
+      <strong>Tu enlace está preparado</strong>
+      <p><a id="shortLink" href="#" target="_blank" rel="noopener"></a></p>
+      <div class="result-actions"><button type="button" id="copy">COPIAR ENLACE</button><button type="button" class="secondary" id="reset">CREAR OTRO</button></div>
+      <p class="hint" id="securityNote"></p>
+    </div>
+    <div class="notice" id="notice" role="alert"></div>
+    <p class="hint" style="margin-top:20px">Este prototipo HTML genera enlaces compartibles. Para que vxra.de/alias sea una ruta corta real y para administrar alias únicos, hace falta configurar el dominio con un servicio de redirecciones o backend.</p>
+  </section>
+
+  <section id="gate" class="hidden">
+    <h1>Enlace protegido</h1>
+    <p class="desc">Este destino está protegido por el propietario. Introduce la contraseña para continuar.</p>
+    <label for="unlockPassword">CONTRASEÑA</label>
+    <input id="unlockPassword" type="password" placeholder="Escribe la contraseña" autocomplete="current-password">
+    <button type="button" id="unlock">DESBLOQUEAR ENLACE</button>
+    <div class="notice" id="gateNotice" role="alert"></div>
+  </section>
+
+  <section class="loading" id="loading">
+    <div class="ring"></div>
+    <h1>Estableciendo conexión...</h1>
+    <p class="desc">VeXora está preparando tu destino.</p>
+    <div class="count" id="count">5</div>
+    <div class="bar"><span></span></div>
+    <div class="small">Serás redirigido en unos instantes.</div>
+  </section>
+  <div class="footer">POWERED BY <b>GRUPO VEXORA GUATEMALA</b> · VXRA.DE</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const creator=$('creator'),gate=$('gate'),loading=$('loading');
+const enc=new TextEncoder(),dec=new TextDecoder();
+function validHttp(value){try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}}
+function b64url(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function fromB64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const raw=atob(s);return Uint8Array.from(raw,c=>c.charCodeAt(0))}
+async function deriveKey(password,salt){const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encryptTarget(target,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(password,salt);const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(target));return {s:b64url(salt),i:b64url(iv),c:b64url(new Uint8Array(ciphertext))}}
+async function decryptTarget(payload,password){const salt=fromB64url(payload.s),iv=fromB64url(payload.i),ciphertext=fromB64url(payload.c),key=await deriveKey(password,salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ciphertext);return dec.decode(plain)}
+function showNotice(el,msg){el.textContent=msg;el.style.display='block'}
+function startRedirect(target){if(!validHttp(target)){showNotice($('gateNotice'),'El destino del enlace no es válido.');return}gate.classList.add('hidden');creator.classList.add('hidden');loading.style.display='block';let seconds=5;$('count').textContent=seconds;const timer=setInterval(()=>{seconds--;$('count').textContent=seconds;if(seconds<=0){clearInterval(timer);location.replace(target)}},1000)}
+$('protect').addEventListener('change',()=>{$('passwordArea').classList.toggle('show',$('protect').checked);$('password').required=$('protect').checked});
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();$('notice').style.display='none';
+ const destination=$('destination').value.trim(),alias=$('alias').value.trim(),protectedLink=$('protect').checked,password=$('password').value;
+ if(!validHttp(destination)){showNotice($('notice'),'Escribe una dirección válida que comience con http:// o https://.');return}
+ if(!/^[A-Za-z0-9_-]{2,40}$/.test(alias)){showNotice($('notice'),'El alias debe tener entre 2 y 40 caracteres y solo puede usar letras, números, guion o guion bajo.');return}
+ if(protectedLink&&password.length<8){showNotice($('notice'),'La contraseña debe tener al menos 8 caracteres.');return}
+ let query=new URLSearchParams({a:alias});
+ try{
+  if(protectedLink){const payload=await encryptTarget(destination,password);query.set('p','1');query.set('s',payload.s);query.set('i',payload.i);query.set('c',payload.c)}
+  else{query.set('u',b64url(enc.encode(destination)))}
+  const link=location.origin+location.pathname+'?'+query.toString();
+  $('shortLink').href=link;$('shortLink').textContent=location.host+'/'+alias;
+  $('securityNote').textContent=protectedLink?'🔒 Protección AES-GCM activada. La contraseña no se incluye en el enlace.':'Enlace sin contraseña.';
+  $('result').style.display='block';$('copy').textContent='COPIAR ENLACE';
+ }catch(err){showNotice($('notice'),'No se pudo generar el enlace. Usa un navegador moderno con Web Crypto y HTTPS.')}
+});
+$('copy').addEventListener('click',async()=>{const value=$('shortLink').href;try{await navigator.clipboard.writeText(value);$('copy').textContent='¡ENLACE COPIADO!'}catch(e){prompt('Copia tu enlace:',value)}});
+$('reset').addEventListener('click',()=>{$('form').reset();$('passwordArea').classList.remove('show');$('password').required=false;$('result').style.display='none';$('notice').style.display='none'});
+const params=new URLSearchParams(location.search);
+if(params.get('p')==='1'&&params.has('s')&&params.has('i')&&params.has('c')){
+ creator.classList.add('hidden');gate.classList.remove('hidden');
+ $('unlock').addEventListener('click',async()=>{const password=$('unlockPassword').value;if(!password){showNotice($('gateNotice'),'Introduce la contraseña para continuar.');return}try{const target=await decryptTarget({s:params.get('s'),i:params.get('i'),c:params.get('c')},password);if(!validHttp(target))throw new Error('invalid');startRedirect(target)}catch(err){showNotice($('gateNotice'),'Contraseña incorrecta o enlace dañado. Inténtalo de nuevo.')}});
+ $('unlockPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
+}else if(params.has('u')){
+ try{const target=dec.decode(fromB64url(params.get('u')));creator.classList.add('hidden');startRedirect(target)}catch(e){showNotice($('notice'),'El enlace no es válido o está dañado.')}
+}
+</script>
+</body>
+</html>
