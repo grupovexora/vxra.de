@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080912"><meta name="description" content="VXRA.DE 8.0 — Link Studio, QR y panel de administración local."><title>VXRA.DE 8.0 | Link Studio</title>
+<style>
+:root{--bg:#080912;--surface:#111426;--surface2:#191c31;--text:#eef1fb;--muted:#a4acc3;--line:#333751;--purple:#9565ff;--cyan:#35d9f5;--gold:#f2c879;--danger:#ff728f;--green:#5be0a8;--shadow:0 22px 70px #0006}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 10% 0%,#362054 0,transparent 36%),radial-gradient(ellipse at 100% 70%,#064454 0,transparent 35%),var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}a{color:var(--cyan)}.app{max-width:1420px;margin:auto;min-height:100vh;display:grid;grid-template-columns:255px minmax(0,1fr)}.sidebar{padding:22px 15px;border-right:1px solid var(--line);background:#0b0d19dc;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:13px;padding:6px 8px 22px;border-bottom:1px solid var(--line);margin-bottom:18px}.logo{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 0 15px #9565ff65)}.brand h1{font-size:21px;margin:0;letter-spacing:1.5px}.brand small{color:var(--cyan);font-weight:700}.nav{display:grid;gap:6px}.nav button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;border-radius:13px}.nav button:hover,.nav button.active{background:linear-gradient(100deg,#9565ff27,#35d9f510);color:#fff;border-color:#9565ff55}.sidebar-foot{font-size:12px;color:var(--muted);margin:30px 8px}.main{padding:28px clamp(16px,3.5vw,48px);min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}.eyebrow{color:var(--cyan);font-weight:750;letter-spacing:2px;text-transform:uppercase;font-size:11px}.top h2{font-size:clamp(25px,3vw,37px);line-height:1.2;margin:4px 0}.muted{color:var(--muted)}.actions,.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{background:#252a44;border:1px solid #424761;color:var(--text);border-radius:11px;padding:10px 14px;font-weight:650;transition:transform .15s,border-color .15s}.btn:hover{border-color:var(--purple);transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#7950df,#4e7bdb);border-color:#aa87ff;color:#fff}.btn.danger{color:#ffd8e1;border-color:#a84967}.btn.ghost{background:transparent}.btn.sm{font-size:12px;padding:7px 10px}.card{background:linear-gradient(140deg,#171a2ddd,#101322ee);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 15px;font-size:17px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.stat b{display:block;font-size:30px;line-height:1.1;margin:7px 0;color:#fff}.stat span{color:var(--muted);font-size:13px}.two{grid-template-columns:1.2fr 1fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.section{display:none}.section.active{display:block}.field{display:grid;gap:7px;margin-bottom:15px}.field label{color:#d8def1;font-size:13px;font-weight:700}.field input,.field textarea,.field select,.search{background:#0c1020;border:1px solid #42465e;color:#f4f6ff;border-radius:11px;padding:12px;width:100%;outline:none}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9565ff22}.field textarea{min-height:86px;resize:vertical}.help{color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.full{grid-column:1/-1}.check{display:flex;gap:9px;align-items:center;font-size:13px;color:#dbe0f3;margin:8px 0 16px}.check input{accent-color:var(--purple);width:17px;height:17px}.list{display:grid;gap:10px}.item{border:1px solid #383d58;background:#0c1020a8;border-radius:14px;padding:15px;display:grid;gap:10px}.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item strong{overflow-wrap:anywhere}.item .url{font-size:12px;overflow-wrap:anywhere;color:var(--cyan)}.pill{display:inline-block;padding:3px 8px;border-radius:100px;border:1px solid #525876;color:#d6dcef;font-size:11px}.pill.good{color:var(--green);border-color:#2e8c69}.pill.bad{color:var(--danger);border-color:#a84b68}.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed #4b5068;border-radius:14px}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:520px}.table td,.table th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted)}.chart{display:flex;align-items:end;gap:7px;height:180px;padding-top:15px}.bar{flex:1;min-width:10px;background:linear-gradient(0deg,#6446ca,#35d9f5);border-radius:7px 7px 3px 3px;position:relative}.bar span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}.notice{padding:12px 15px;border:1px solid #4c5173;background:#22253a;border-radius:12px;color:#dbe1f7;font-size:13px;margin-bottom:16px}.result{display:none;margin-top:16px;padding:16px;border-radius:13px;background:#0b1222;border:1px solid #44698c;overflow-wrap:anywhere}.result.show{display:block}.result code{color:var(--cyan);font-size:12px}.toast{position:fixed;bottom:20px;right:20px;z-index:99;max-width:min(420px,calc(100vw - 40px));background:#242b43;color:#fff;border:1px solid #8b7ae5;padding:13px 17px;border-radius:13px;box-shadow:var(--shadow);display:none}.toast.show{display:block}.overlay{position:fixed;inset:0;z-index:90;background:#05060bc9;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{width:min(530px,100%);max-height:90vh;overflow:auto;background:#16192b;border:1px solid #575d7c;border-radius:20px;padding:25px;box-shadow:var(--shadow)}.modal h3{margin:0 0 15px}.modal img{max-width:100%;background:#fff;padding:10px;border-radius:10px}.qr-area{display:grid;place-items:center;min-height:210px;background:#fff;border-radius:12px;margin:14px 0}.qr-area canvas{max-width:100%}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}.key{padding:2px 6px;border:1px solid #646a85;border-radius:5px;color:var(--muted)}.logo-big{width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 0 23px #9565ff80)}.hero{display:flex;gap:20px;align-items:center}.mobile-menu{display:none}.redirect-screen{min-height:100vh;display:none;place-items:center;padding:20px;text-align:center}.redirect-card{max-width:580px;width:100%}.count{font-size:68px;font-weight:850;color:var(--cyan);line-height:1.2}.progress{height:7px;background:#32364e;border-radius:10px;overflow:hidden;margin:20px 0}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .2s}.tagline{color:var(--gold)}body.light{--bg:#eef0fa;--surface:#fff;--surface2:#f7f8ff;--text:#202440;--muted:#5c647c;--line:#cbd0e2;--shadow:0 12px 35px #1b285017;background:var(--bg)}body.light .sidebar{background:#e5e9f8}body.light .card{background:#fff}body.light .field input,body.light .field textarea,body.light .field select,body.light .search,body.light .item{background:#f4f6ff;color:#222642}body.light .top h2,body.light .stat b{color:#222642}body.light .nav button.active{color:#2b2354}body.light .modal{background:#fff}body.light .field label{color:#303451}body.light .check{color:#303451}@media(max-width:1080px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:760px){.app{display:block}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding:4px 5px 10px;margin:0;border:0}.logo{width:56px;height:56px}.nav{display:flex;overflow:auto;padding:5px 0}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:12px}.sidebar-foot{display:none}.main{padding:18px 13px}.stats,.three,.form-grid{grid-template-columns:1fr 1fr}.hero{flex-direction:column;text-align:center}.card{padding:16px}}@media(max-width:440px){.stats,.three,.form-grid{grid-template-columns:1fr}.top{align-items:flex-start}.top .actions{width:100%}}
+</style></head><body>
+<div id="redirectScreen" class="redirect-screen"><div class="card redirect-card"><img class="logo-big" alt="VXRA.DE" src="https://cdn.jsdelivr.net/gh/grupovexora/vxra.de@3caac121f0902bc740c52cd8e16d82d0fad8c86d/file_0000000055a8822f865441a59d8b0f0e.png"><div class="eyebrow">VXRA.DE · REDIRECCIÓN SEGURA</div><h1 id="redirectTitle">Preparando enlace</h1><p id="redirectInfo" class="muted">Verificando destino…</p><div id="count" class="count">5</div><div class="progress"><div id="progress"></div></div><div class="actions" style="justify-content:center"><button id="cancelRedirect" class="btn danger">Cancelar</button><button id="goNow" class="btn primary">Continuar ahora</button></div><p class="help" id="redirectDestination"></p></div></div>
+<div id="app" class="app"><aside class="sidebar"><div class="brand"><img class="logo" src="https://cdn.jsdelivr.net/gh/grupovexora/vxra.de@3caac121f0902bc740c52cd8e16d82d0fad8c86d/file_0000000055a8822f865441a59d8b0f0e.png" alt="Logo VXRA.DE"><div><h1>VXRA.DE</h1><small>LINK STUDIO 8.0</small></div></div><nav class="nav" id="nav"><button class="active" data-page="home">◈ Resumen</button><button data-page="create">✦ Crear enlace</button><button data-page="library">▤ Biblioteca</button><button data-page="analytics">▥ Analítica</button><button data-page="security">◇ Seguridad</button><button data-page="tools">⚙ Herramientas</button></nav><div class="sidebar-foot">GRUPO VEXORA GUATEMALA<br>Edición HTML · almacenamiento local<br><span class="tagline">✦ PREMIUM EXPERIENCE</span></div></aside>
+<main class="main"><header class="top"><div><div class="eyebrow">CENTRO DE CONTROL · VXRA.DE</div><h2 id="pageTitle">Resumen general</h2><div class="muted" id="pageDesc">Tu centro de enlaces, en un solo lugar.</div></div><div class="actions"><button class="btn ghost" id="themeBtn" title="Cambiar tema">☾ Tema</button><button class="btn" id="quickSearch">⌕ Buscar <span class="key">/</span></button><button class="btn primary" data-go="create">+ Nuevo enlace</button></div></header>
+<section class="section active" id="page-home"><div class="card hero" style="margin-bottom:16px"><img class="logo-big" alt="VXRA.DE" src="https://cdn.jsdelivr.net/gh/grupovexora/vxra.de@3caac121f0902bc740c52cd8e16d82d0fad8c86d/file_0000000055a8822f865441a59d8b0f0e.png"><div><div class="eyebrow">BIENVENIDO A VXRA.DE 8.0</div><h2 style="margin:7px 0">Tu universo de enlaces, bajo control.</h2><p class="muted">Crea enlaces compartibles, genera códigos QR, organiza tu biblioteca y administra tus datos desde este navegador.</p><button class="btn primary" data-go="create">Crear mi primer enlace</button></div></div><div class="grid stats" id="stats"></div><div class="grid two"><div class="card"><h3>Enlaces recientes</h3><div id="recent" class="list"></div></div><div class="card"><h3>Actividad local (últimos 7 días)</h3><div id="homeChart" class="chart"></div><p class="help">Solo se registran visitas realizadas en este navegador.</p></div></div></section>
+<section class="section" id="page-create"><div class="grid two"><div class="card"><h3 id="formTitle">Crear un enlace</h3><form id="linkForm"><input type="hidden" id="editId"><div class="field"><label for="url">URL de destino *</label><input id="url" required placeholder="https://ejemplo.com/producto" autocomplete="url"></div><div class="form-grid"><div class="field"><label for="name">Nombre</label><input id="name" maxlength="100" placeholder="Mi campaña"></div><div class="field"><label for="alias">Alias visual</label><input id="alias" maxlength="35" placeholder="mi-campana" pattern="[a-zA-Z0-9_-]+"><span class="help">Organización local; no crea una ruta real.</span></div><div class="field"><label for="expires">Caducidad (opcional)</label><input type="datetime-local" id="expires"></div><div class="field"><label for="category">Categoría</label><select id="category"><option>General</option><option>Redes sociales</option><option>Negocios</option><option>Videojuegos</option><option>Marketing</option><option>Personal</option></select></div><div class="field full"><label for="password">Contraseña del enlace (opcional)</label><input id="password" type="password" autocomplete="new-password" placeholder="Protección con cifrado AES-GCM"><span class="help">Se cifra el destino en el enlace; quien lo abra necesitará la contraseña. No recuperable.</span></div><div class="field full"><label for="notes">Notas privadas (solo este navegador)</label><textarea id="notes" maxlength="1000" placeholder="Detalles del enlace…"></textarea></div></div><label class="check"><input id="favorite" type="checkbox"> Agregar a favoritos</label><div class="actions"><button class="btn primary" type="submit" id="saveBtn">✦ Crear enlace</button><button class="btn" type="button" id="resetForm">Limpiar formulario</button></div></form><div class="result" id="createdResult"><strong>Enlace generado</strong><p><code id="generatedLink"></code></p><div class="actions"><button class="btn sm primary" id="copyGenerated">Copiar enlace</button><button class="btn sm" id="qrGenerated">Ver QR</button><button class="btn sm" id="testGenerated">Probar</button></div></div></div><div class="card"><h3>Cómo funciona</h3><p>✓ Enlace autocontenido: funciona al compartirlo, siempre que este HTML esté publicado en la misma dirección.</p><p>✓ Redirección con 5 segundos y opción de cancelar.</p><p>✓ Contraseña opcional con cifrado local en el navegador.</p><p>✓ Código QR descargable y organización local.</p><hr class="divider"><div class="notice">El alias es una etiqueta local. Para URLs como <b>vxra.de/mi-alias</b> hace falta una base de datos y reglas de servidor.</div><h3>Verificación de destino</h3><div class="field"><label for="inspectUrl">URL a revisar</label><input id="inspectUrl" placeholder="https://ejemplo.com"></div><button class="btn" id="inspectCreate">Analizar URL</button><div id="inspectCreateResult" class="result"></div></div></div></section>
+<section class="section" id="page-library"><div class="card"><div class="top"><div><h3>Biblioteca de enlaces</h3><p class="muted">Edita, copia, prueba, descarga QR o elimina tus enlaces.</p></div><div class="actions"><button class="btn" id="exportLibrary">Exportar JSON</button><button class="btn danger" id="deleteSelected">Eliminar seleccionados</button></div></div><div class="form-grid"><div class="field"><label for="librarySearch">Buscar</label><input id="librarySearch" placeholder="Nombre, alias, URL, categoría…"></div><div class="field"><label for="libraryFilter">Filtrar</label><select id="libraryFilter"><option value="all">Todos</option><option value="favorites">Favoritos</option><option value="active">Activos</option><option value="expired">Caducados</option><option value="protected">Con contraseña</option></select></div><div class="field"><label for="librarySort">Ordenar</label><select id="librarySort"><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="name">Nombre A-Z</option><option value="clicks">Más visitas locales</option></select></div><div class="field"><label>Selección</label><label class="check"><input id="selectAll" type="checkbox"> Seleccionar visibles</label></div></div><div id="libraryList" class="list"></div></div></section>
+<section class="section" id="page-analytics"><div class="notice">Las estadísticas son <b>locales</b>: no contabilizan clics desde otros dispositivos ni visitantes externos.</div><div class="grid stats" id="analyticsStats"></div><div class="grid two"><div class="card"><h3>Visitas locales por día</h3><div class="chart" id="analyticsChart"></div></div><div class="card"><h3>Enlaces más visitados en este navegador</h3><div id="topLinks"></div></div></div><div class="card" style="margin-top:16px"><h3>Historial de visitas locales</h3><div class="table-wrap"><table class="table"><thead><tr><th>Fecha</th><th>Enlace</th><th>Tipo</th></tr></thead><tbody id="clickHistory"></tbody></table></div></div></section>
+<section class="section" id="page-security"><div class="grid two"><div class="card"><h3>Bloqueo local del panel</h3><p class="muted">Evita el acceso casual a este navegador. No sustituye autenticación en servidor.</p><div class="field"><label for="pinInput">PIN (mínimo 4 caracteres)</label><input type="password" id="pinInput" autocomplete="new-password" placeholder="Nuevo PIN"></div><div class="actions"><button class="btn primary" id="setPin">Guardar PIN</button><button class="btn" id="lockNow">Bloquear ahora</button><button class="btn danger" id="removePin">Quitar PIN</button></div><p id="pinStatus" class="help"></p></div><div class="card"><h3>Privacidad y almacenamiento</h3><p>Los datos de la biblioteca se guardan en el almacenamiento local del navegador. Borrar datos del sitio puede eliminarlos.</p><label class="check"><input id="privacyToggle" type="checkbox"> Modo privacidad: ocultar URLs en la biblioteca</label><div class="actions"><button class="btn" id="exportSecurity">Descargar respaldo</button><button class="btn danger" id="clearVisits">Eliminar historial de visitas</button></div></div></div><div class="card" style="margin-top:16px"><h3>Detector de URL sospechosas</h3><div class="field"><label for="securityUrl">Dirección para analizar</label><input id="securityUrl" placeholder="https://dominio.com"></div><button class="btn primary" id="inspectSecurity">Comprobar dirección</button><div id="securityResult" class="result"></div><p class="help">La comprobación es heurística y local; no consulta listas de amenazas externas.</p></div></section>
+<section class="section" id="page-tools"><div class="grid two"><div class="card"><h3>Parámetros UTM</h3><div class="field"><label for="utmUrl">URL</label><input id="utmUrl" placeholder="https://ejemplo.com"></div><div class="form-grid"><div class="field"><label for="utmSource">Fuente</label><input id="utmSource" placeholder="instagram"></div><div class="field"><label for="utmMedium">Medio</label><input id="utmMedium" placeholder="social"></div><div class="field"><label for="utmCampaign">Campaña</label><input id="utmCampaign" placeholder="lanzamiento"></div><div class="field"><label for="utmContent">Contenido</label><input id="utmContent" placeholder="banner"></div></div><button class="btn primary" id="buildUtm">Construir URL</button><div id="utmResult" class="result"></div></div><div class="card"><h3>Importar / exportar</h3><p class="muted">Respalda tu biblioteca en JSON o importa un archivo compatible. También puedes exportar CSV.</p><div class="actions"><button class="btn primary" id="backupBtn">Descargar JSON</button><button class="btn" id="csvBtn">Exportar CSV</button></div><div class="field" style="margin-top:16px"><label for="importFile">Importar JSON o CSV</label><input id="importFile" type="file" accept=".json,.csv,application/json,text/csv"></div><p class="help">Los enlaces importados se validan y se omiten los registros incorrectos.</p><hr class="divider"><h3>Diagnóstico</h3><button class="btn" id="diagnosticsBtn">Ejecutar diagnóstico</button><div id="diagnosticsResult" class="result"></div></div><div class="card"><h3>Creación masiva</h3><p class="help">Una URL por línea. Máximo 100 por operación.</p><div class="field"><label for="bulkUrls">Lista de direcciones</label><textarea id="bulkUrls" rows="7" placeholder="https://ejemplo.com/uno&#10;https://ejemplo.com/dos"></textarea></div><button class="btn primary" id="bulkCreate">Crear enlaces</button><div id="bulkResult" class="result"></div></div><div class="card"><h3>Plantillas rápidas</h3><p class="muted">Abre el creador con un nombre y categoría sugeridos.</p><div class="actions"><button class="btn" data-template="social">Redes sociales</button><button class="btn" data-template="marketing">Marketing</button><button class="btn" data-template="gaming">Videojuegos</button></div><hr class="divider"><h3>Gestión de datos</h3><button class="btn danger" id="wipeAll">Eliminar toda la biblioteca</button><p class="help">Esta acción es irreversible. Descarga antes un respaldo si lo necesitas.</p></div></div></section></main></div>
+<div class="overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="actions" style="justify-content:space-between"><h3 id="modalTitle">VXRA.DE</h3><button class="btn sm" id="closeModal">✕ Cerrar</button></div><div id="modalContent"></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* QR generator included locally (Kazuhiko Arase, MIT). No CDN required. */
+(function(){
+const modules=Object.create(null),cache=Object.create(null);
+modules['./QRMode']=function(require,module,exports){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+modules['./QR8bitByte']=function(require,module,exports){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+modules['./QRBitBuffer']=function(require,module,exports){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+modules['./QRErrorCorrectLevel']=function(require,module,exports){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+modules['./QRMaskPattern']=function(require,module,exports){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+modules['./QRMath']=function(require,module,exports){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+modules['./QRPolynomial']=function(require,module,exports){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+modules['./QRRSBlock']=function(require,module,exports){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+modules['./QRUtil']=function(require,module,exports){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+modules['./index']=function(require,module,exports){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+function require(id){if(!modules[id])throw Error('QR module '+id);if(!cache[id]){const m={exports:{}};cache[id]=m;modules[id](require,m,m.exports)}return cache[id].exports}
+const Engine=require('./index');
+window.QRCode={
+ async toCanvas(canvas,value,options={}){
+  if(!(canvas instanceof HTMLCanvasElement))throw Error('Canvas inválido');
+  const text=String(value);
+  const bytes=new TextEncoder().encode(text);
+  if(bytes.length>2700)throw Error('El enlace supera la capacidad de un QR. Reduce la longitud del destino.');
+  const binary=Array.from(bytes,b=>String.fromCharCode(b)).join('');
+  const ec=({L:1,M:0,Q:3,H:2})[options.errorCorrectionLevel||'L']??1;
+  const qr=new Engine(-1,ec);qr.addData(binary);qr.make();
+  const count=qr.getModuleCount(),margin=Number.isFinite(options.margin)?Math.max(2,options.margin):2;
+  const size=Math.max(300,Number(options.width)||400);
+  const scale=Math.max(4,Math.ceil(size/(count+margin*2)));
+  canvas.width=canvas.height=(count+margin*2)*scale;
+  const ctx=canvas.getContext('2d');
+  const light=options.color?.light||'#ffffff',dark=options.color?.dark||'#141329';
+  ctx.fillStyle=light;ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle=dark;
+  for(let y=0;y<count;y++)for(let x=0;x<count;x++)
+   if(qr.isDark(y,x))ctx.fillRect((x+margin)*scale,(y+margin)*scale,scale,scale);
+  return canvas;
+ }
+};
+})();
+</script><script>
+(()=>{'use strict';
+const KEY='vxra8.links',VISITS='vxra8.visits',PREF='vxra8.prefs',PIN='vxra8.pin';const $=id=>document.getElementById(id);const logo='https://cdn.jsdelivr.net/gh/grupovexora/vxra.de@3caac121f0902bc740c52cd8e16d82d0fad8c86d/file_0000000055a8822f865441a59d8b0f0e.png';const base=()=>location.href.split('?')[0].split('#')[0];const safeText=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>crypto.randomUUID?.()||('vx'+Date.now().toString(36)+Math.random().toString(36).slice(2));const read=(k,f)=>{try{let v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}};const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('No se pudo guardar: almacenamiento lleno o bloqueado',true);return false}};let links=read(KEY,[]),visits=read(VISITS,[]),prefs=read(PREF,{theme:'dark',privacy:false}),currentPage='home',lastGenerated='',redirectTimer=null,redirectTarget='';if(!Array.isArray(links))links=[];if(!Array.isArray(visits))visits=[];
+function toast(msg,error=false){const el=$('toast');el.textContent=(error?'⚠ ':'✓ ')+msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3600)}function modal(title,html){$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('modalOverlay').classList.add('show')}function closeModal(){$('modalOverlay').classList.remove('show');$('modalContent').replaceChildren()}function save(){return write(KEY,links)}function saveVisits(){write(VISITS,visits)}function isExpired(l){return !!l.expires&&new Date(l.expires).getTime()<=Date.now()}function validUrl(raw){try{const u=new URL(String(raw).trim());if(!['http:','https:'].includes(u.protocol))return null;if(!u.hostname||u.username||u.password)return null;return u.href}catch{return null}}function b64encode(s){const bytes=new TextEncoder().encode(s);let bin='';for(const b of bytes)bin+=String.fromCharCode(b);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}function b64decode(s){if(!/^[\w-]+$/.test(s)||s.length>25000)throw Error('Formato inválido');let bin=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}function bytes64(b){let str='';for(const x of b)str+=String.fromCharCode(x);return btoa(str).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}function fromBytes64(s){const str=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(str,c=>c.charCodeAt(0))}async function keyFromPass(pass,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}async function encryptUrl(url,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const key=await keyFromPass(pass,salt);const data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(url)));return {cipher:bytes64(data),salt:bytes64(salt),iv:bytes64(iv)}}async function decryptUrl(payload,pass){const key=await keyFromPass(pass,fromBytes64(payload.salt));const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromBytes64(payload.iv)},key,fromBytes64(payload.cipher));return new TextDecoder().decode(data)}function publicPayload(l){const p={v:8,id:l.id,n:l.name||'',e:l.expires||''};if(l.protected){p.c=l.cipher;p.s=l.salt;p.i=l.iv}else p.u=l.url;return p}function linkHref(l){return base()+'?go='+b64encode(JSON.stringify(publicPayload(l)))}function normalizeName(l){return l.name||l.alias||new URL(l.url||'https://vxra.de').hostname}function clip(s){if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(s);const t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok?Promise.resolve():Promise.reject(Error('Copia no disponible'))}async function copy(s){try{await clip(s);toast('Copiado al portapapeles')}catch{modal('Copiar texto','<textarea class="search" id="manualCopy" rows="5" readonly>'+safeText(s)+'</textarea>');$('manualCopy').select()}}function download(name,text,mime){const a=document.createElement('a'),blob=new Blob([text],{type:mime});a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}function fmtDate(s){try{return new Date(s).toLocaleString('es-GT',{dateStyle:'medium',timeStyle:'short'})}catch{return '—'}}function go(page){if(!['home','create','library','analytics','security','tools'].includes(page))return;currentPage=page;document.querySelectorAll('.section').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));const names={home:['Resumen general','Tu centro de enlaces, en un solo lugar.'],create:['Crear enlace','Genera una URL compartible y su código QR.'],library:['Biblioteca','Organiza y administra tus enlaces.'],analytics:['Analítica local','Actividad registrada en este navegador.'],security:['Seguridad','Protección y privacidad del dispositivo.'],tools:['Herramientas','Utilidades para tus campañas y respaldos.']};$('pageTitle').textContent=names[page][0];$('pageDesc').textContent=names[page][1];render();window.scrollTo({top:0,behavior:'smooth'})}function statCards(){const active=links.filter(l=>!isExpired(l)).length,fav=links.filter(l=>l.favorite).length;return [['Enlaces creados',links.length],['Enlaces activos',active],['Favoritos',fav],['Visitas locales',visits.length]]}function renderStats(id){$(id).innerHTML=statCards().map(([label,value])=>`<div class="card stat"><span>${label}</span><b>${value}</b></div>`).join('')}function miniItem(l){return `<div class="item"><div class="item-top"><div><strong>${safeText(normalizeName(l))}</strong> <span class="pill ${isExpired(l)?'bad':'good'}">${isExpired(l)?'Caducado':'Activo'}</span><div class="url">${prefs.privacy?'URL oculta':safeText(l.protected?'🔒 Destino cifrado':l.url)}</div></div><button class="btn sm" data-action="copy" data-id="${l.id}">Copiar</button></div></div>`}function chart(id){const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(6-i));return d});const counts=days.map(d=>visits.filter(v=>{const x=new Date(v.at);return x.toDateString()===d.toDateString()}).length),max=Math.max(1,...counts);$(id).innerHTML=days.map((d,i)=>`<div class="bar" title="${counts[i]} visitas" style="height:${Math.max(3,counts[i]/max*100)}%"><span>${d.toLocaleDateString('es-GT',{weekday:'short'})}</span></div>`).join('')}function renderHome(){renderStats('stats');$('recent').innerHTML=links.length?links.slice().sort((a,b)=>b.created.localeCompare(a.created)).slice(0,5).map(miniItem).join(''):'<div class="empty">Aún no has creado enlaces.</div>';chart('homeChart')}function renderLibrary(){let term=$('librarySearch').value.trim().toLowerCase(),filter=$('libraryFilter').value,sort=$('librarySort').value;let list=links.filter(l=>[l.name,l.alias,l.url,l.category,l.notes].join(' ').toLowerCase().includes(term)).filter(l=>filter==='all'||(filter==='favorites'&&l.favorite)||(filter==='active'&&!isExpired(l))||(filter==='expired'&&isExpired(l))||(filter==='protected'&&l.protected));list.sort((a,b)=>sort==='old'?a.created.localeCompare(b.created):sort==='name'?normalizeName(a).localeCompare(normalizeName(b)):sort==='clicks'?localCount(b.id)-localCount(a.id):b.created.localeCompare(a.created));$('libraryList').innerHTML=list.length?list.map(l=>`<div class="item"><div class="item-top"><div class="inline"><input class="select-link" type="checkbox" value="${l.id}" aria-label="Seleccionar enlace"><strong>${safeText(normalizeName(l))}</strong><span class="pill ${isExpired(l)?'bad':'good'}">${isExpired(l)?'Caducado':'Activo'}</span>${l.protected?'<span class="pill">🔒 Cifrado</span>':''}${l.favorite?'<span class="pill">★ Favorito</span>':''}</div><span class="help">${fmtDate(l.created)}</span></div><div class="url">${prefs.privacy?'URL oculta por modo privacidad':safeText(l.protected?'Destino cifrado':l.url)}</div><div class="help">${safeText(l.category)} · ${localCount(l.id)} visitas locales${l.alias?' · Alias: '+safeText(l.alias):''}${l.expires?' · Expira: '+fmtDate(l.expires):''}</div><div class="actions"><button class="btn sm primary" data-action="copy" data-id="${l.id}">Copiar</button><button class="btn sm" data-action="qr" data-id="${l.id}">QR</button><button class="btn sm" data-action="test" data-id="${l.id}">Probar</button><button class="btn sm" data-action="edit" data-id="${l.id}">Editar</button><button class="btn sm" data-action="fav" data-id="${l.id}">${l.favorite?'★ Quitar favorito':'☆ Favorito'}</button><button class="btn sm danger" data-action="delete" data-id="${l.id}">Eliminar</button></div></div>`).join(''):'<div class="empty">No hay enlaces que coincidan con los filtros.</div>';$('selectAll').checked=false}function localCount(id){return visits.filter(v=>v.id===id).length}function renderAnalytics(){renderStats('analyticsStats');chart('analyticsChart');const top=links.slice().sort((a,b)=>localCount(b.id)-localCount(a.id)).slice(0,8);$('topLinks').innerHTML=top.length?top.map(l=>`<div class="item" style="margin-bottom:8px"><div class="item-top"><span>${safeText(normalizeName(l))}</span><strong>${localCount(l.id)}</strong></div></div>`).join(''):'<div class="empty">Sin datos todavía.</div>';$('clickHistory').innerHTML=visits.slice(-60).reverse().map(v=>`<tr><td>${fmtDate(v.at)}</td><td>${safeText(links.find(l=>l.id===v.id)?.name||v.name||'Enlace externo')}</td><td>${safeText(v.type||'redirección')}</td></tr>`).join('')||'<tr><td colspan="3">No hay visitas registradas.</td></tr>'}function render(){renderHome();renderLibrary();renderAnalytics();$('pinStatus').textContent=localStorage.getItem(PIN)?'PIN configurado en este navegador.':'No hay PIN configurado.';$('privacyToggle').checked=!!prefs.privacy;document.body.classList.toggle('light',prefs.theme==='light')}
+function resetForm(){$('linkForm').reset();$('editId').value='';$('formTitle').textContent='Crear un enlace';$('saveBtn').textContent='✦ Crear enlace';$('createdResult').classList.remove('show')}async function submitLink(ev){ev.preventDefault();const url=validUrl($('url').value);if(!url)return toast('Introduce una URL http o https válida, sin credenciales',true);const id=$('editId').value,old=links.find(l=>l.id===id),pass=$('password').value,alias=$('alias').value.trim().toLowerCase();if(alias&&!/^[a-z0-9_-]{1,35}$/.test(alias))return toast('Alias inválido',true);if(alias&&links.some(l=>l.alias===alias&&l.id!==id))return toast('Ese alias local ya existe',true);const expires=$('expires').value;if(expires&&new Date(expires).getTime()<=Date.now())return toast('La caducidad debe estar en el futuro',true);const l={id:old?.id||uid(),url,name:$('name').value.trim().slice(0,100),alias,category:$('category').value,notes:$('notes').value.trim().slice(0,1000),favorite:$('favorite').checked,expires:expires?new Date(expires).toISOString():'',created:old?.created||new Date().toISOString(),updated:new Date().toISOString(),protected:false};if(pass){if(!crypto.subtle)return toast('El cifrado requiere HTTPS o localhost',true);try{Object.assign(l,await encryptUrl(url,pass),{protected:true})}catch{return toast('Error al cifrar el enlace',true)}}else if(old?.protected){if(url===old.url){Object.assign(l,{cipher:old.cipher,salt:old.salt,iv:old.iv,protected:true})}else if(!confirm('Este enlace estaba protegido. Si guardas sin contraseña, se quitará la protección. ¿Continuar?'))return}if(old)links=links.map(x=>x.id===old.id?l:x);else links.unshift(l);if(!save())return;lastGenerated=linkHref(l);$('generatedLink').textContent=lastGenerated;$('createdResult').classList.add('show');toast(old?'Enlace actualizado':'Enlace creado');render();if(!old)resetForm();$('generatedLink').textContent=lastGenerated;$('createdResult').classList.add('show')}
+function editLink(id){const l=links.find(x=>x.id===id);if(!l)return;go('create');$('editId').value=l.id;$('url').value=l.url||'';$('name').value=l.name||'';$('alias').value=l.alias||'';$('category').value=l.category||'General';$('notes').value=l.notes||'';$('favorite').checked=!!l.favorite;$('expires').value=l.expires?new Date(new Date(l.expires).getTime()-new Date(l.expires).getTimezoneOffset()*60000).toISOString().slice(0,16):'';$('password').value='';$('formTitle').textContent='Editar enlace';$('saveBtn').textContent='Guardar cambios';$('createdResult').classList.remove('show');if(l.protected)toast('Para cambiar la contraseña, introduce una nueva')}
+function inspect(raw){const u=validUrl(raw);if(!u)return {ok:false,msg:'URL inválida: solo se admiten http:// y https:// sin credenciales.'};const p=new URL(u),warnings=[];if(p.protocol==='http:')warnings.push('No utiliza HTTPS.');if(/\b(?:login|verify|secure|wallet|free-gift|prize)\b/i.test(p.hostname+p.pathname))warnings.push('Contiene términos comunes en enlaces engañosos.');if(/xn--/.test(p.hostname))warnings.push('El dominio utiliza punycode (revisar posibles imitaciones).');if(/^(?:\d{1,3}\.){3}\d{1,3}$/.test(p.hostname))warnings.push('El destino usa una dirección IP.');if(p.hostname.split('.').length>5)warnings.push('Contiene muchos subdominios.');if(u.length>2000)warnings.push('URL inusualmente larga.');return {ok:true,msg:`Dominio: ${p.hostname}\nProtocolo: ${p.protocol}\n${warnings.length?'Advertencias: '+warnings.join(' '):'No se detectaron señales sospechosas con las reglas locales.'}`}}function showInspect(id,raw){const x=inspect(raw),el=$(id);el.textContent=x.msg;el.classList.add('show');el.style.borderColor=x.ok?'#44698c':'#a84b68'}
+async function qr(text){
+ const target=String(text||'').trim();
+ if(!target){toast('Primero genera o selecciona un enlace',true);return}
+ modal('Código QR · VXRA.DE',`<p class="help">Escanea este QR para abrir el enlace con la pantalla de redirección de VXRA.DE.</p>
+ <div class="qr-area" id="qrArea" style="background:white;padding:16px;border-radius:16px;max-width:100%;overflow:auto"></div>
+ <div class="actions" style="flex-wrap:wrap">
+ <button class="btn primary" id="downloadQr">↓ Descargar PNG</button>
+ <button class="btn" id="copyQrLink">Copiar enlace</button>
+ <button class="btn" id="retryQr">Regenerar</button></div>
+ <p class="help" id="qrMessage" role="status">Generando código QR…</p>`);
+ $('copyQrLink').onclick=()=>copy(target);
+ $('retryQr').onclick=()=>qr(target);
+ $('downloadQr').disabled=true;
+ try{
+  if(!window.QRCode)throw Error('No se cargó el motor QR integrado.');
+  const canvas=document.createElement('canvas');
+  await window.QRCode.toCanvas(canvas,target,{width:520,margin:4,color:{dark:'#111111',light:'#ffffff'},errorCorrectionLevel:'L'});
+  $('qrArea').replaceChildren(canvas);
+  canvas.style.cssText='display:block;width:100%;max-width:520px;height:auto;margin:auto;image-rendering:pixelated';
+  $('qrMessage').textContent='QR generado. Incluye el enlace completo de redirección; puedes descargarlo o escanearlo.';
+  $('downloadQr').disabled=false;
+  $('downloadQr').onclick=()=>{
+   try{
+    const a=document.createElement('a');a.download='vxra-de-qr-redireccion.png';
+    a.href=canvas.toDataURL('image/png');document.body.append(a);a.click();a.remove();
+   }catch(err){$('qrMessage').textContent='Error al guardar PNG: '+err.message}
+  };
+ }catch(err){
+  $('qrArea').textContent='No fue posible crear el QR.';
+  $('qrMessage').textContent='Detalle: '+err.message+' Si tu enlace es muy largo, prueba con un destino más corto. En HTML sin servidor no es posible acortar realmente la URL.';
+  toast('Error al generar QR: '+err.message,true);
+ }
+}
+function action(type,id){const l=links.find(x=>x.id===id);if(!l)return;if(type==='copy')copy(linkHref(l));if(type==='qr')qr(linkHref(l));if(type==='test')window.open(linkHref(l),'_blank','noopener,noreferrer');if(type==='edit')editLink(id);if(type==='fav'){l.favorite=!l.favorite;save();render();toast('Favoritos actualizados')}if(type==='delete'&&confirm('¿Eliminar este enlace de tu biblioteca local?')){links=links.filter(x=>x.id!==id);save();render();toast('Enlace eliminado')}}function exportJson(){download('vxra-8-respaldo-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'VXRA.DE',version:8,exported:new Date().toISOString(),links,visits},null,2),'application/json')}function csvCell(s){return '"'+String(s??'').replace(/"/g,'""')+'"'}function exportCsv(){const cols=['id','name','url','alias','category','notes','favorite','expires','created','protected'];const lines=[cols.join(','),...links.map(l=>cols.map(k=>csvCell(l[k])).join(','))];download('vxra-8-enlaces.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')}
+function parseCSV(text){const rows=[],line=[];let field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){line.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;line.push(field);if(line.some(x=>x.trim()))rows.push(line.slice());line.length=0;field=''}else field+=c}line.push(field);if(line.some(x=>x.trim()))rows.push(line);const header=(rows.shift()||[]).map(x=>x.trim().replace(/^\ufeff/,''));return rows.map(row=>Object.fromEntries(header.map((h,i)=>[h,row[i]||''])))}function importedLink(raw){if(!raw||typeof raw!=='object')return null;const url=validUrl(raw.url);if(!url)return null;const date=Date.parse(raw.created);return {id:uid(),url,name:String(raw.name||'').slice(0,100),alias:'',category:['General','Redes sociales','Negocios','Videojuegos','Marketing','Personal'].includes(raw.category)?raw.category:'General',notes:String(raw.notes||'').slice(0,1000),favorite:raw.favorite===true||raw.favorite==='true',expires:raw.expires&&Number.isFinite(Date.parse(raw.expires))?new Date(raw.expires).toISOString():'',created:Number.isFinite(date)?new Date(date).toISOString():new Date().toISOString(),updated:new Date().toISOString(),protected:false}}async function importFile(file){if(!file)return;try{if(file.size>4*1024*1024)throw Error('Archivo demasiado grande (máximo 4 MB)');const text=await file.text();let data=file.name.toLowerCase().endsWith('.csv')?parseCSV(text):JSON.parse(text);if(!Array.isArray(data))data=data.links;if(!Array.isArray(data))throw Error('Formato no compatible');let added=0,skipped=0;for(const raw of data.slice(0,5000)){const l=importedLink(raw);if(!l){skipped++;continue}if(links.some(x=>x.url===l.url&&x.name===l.name)){skipped++;continue}links.push(l);added++}if(!save())return;render();toast(`${added} enlaces importados; ${skipped} omitidos`)}catch(e){toast('No se pudo importar: '+e.message,true)}finally{$('importFile').value=''}}
+async function hashPin(pin){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('VXRA8:'+pin));return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')}async function setPin(){const pin=$('pinInput').value;if(pin.length<4)return toast('El PIN debe tener 4 caracteres o más',true);if(!crypto.subtle)return toast('Se requiere HTTPS para configurar PIN',true);if(localStorage.getItem(PIN)){const old=prompt('Introduce el PIN actual para cambiarlo');if(old===null||await hashPin(old)!==localStorage.getItem(PIN))return toast('PIN actual incorrecto',true)}localStorage.setItem(PIN,await hashPin(pin));$('pinInput').value='';render();toast('PIN guardado')}async function unlock(){const hash=localStorage.getItem(PIN);if(!hash)return true;return new Promise(resolve=>{modal('Panel bloqueado','<p>Introduce el PIN local para continuar.</p><div class="field"><input id="unlockPin" type="password" placeholder="PIN" autocomplete="off"></div><button class="btn primary" id="unlockBtn">Desbloquear</button><p class="help" id="unlockError"></p>');$('closeModal').style.display='none';const fn=async()=>{if(await hashPin($('unlockPin').value)===hash){$('closeModal').style.display='';closeModal();resolve(true)}else{$('unlockError').textContent='PIN incorrecto';$('unlockPin').value=''}};$('unlockBtn').onclick=fn;$('unlockPin').onkeydown=e=>{if(e.key==='Enter')fn()};$('unlockPin').focus()})}
+function startRedirect(){const param=new URLSearchParams(location.search).get('go');if(!param)return false;$('app').style.display='none';$('redirectScreen').style.display='grid';$('cancelRedirect').onclick=()=>{clearInterval(redirectTimer);location.replace(base())};try{const p=JSON.parse(b64decode(param));if(p.v!==8||typeof p.id!=='string'||(p.u===undefined&&!p.c))throw Error('Enlace no compatible');if(p.e&&Date.parse(p.e)<=Date.now())throw Error('Este enlace ha caducado');const finish=url=>{const valid=validUrl(url);if(!valid)throw Error('Destino no válido');redirectTarget=valid;$('redirectTitle').textContent=p.n||'Redirigiendo';$('redirectInfo').textContent='Comprueba el destino antes de continuar.';$('redirectDestination').textContent=valid;$('goNow').onclick=()=>redirect();let left=5;$('count').textContent=left;$('progress').style.width='0%';const start=Date.now();redirectTimer=setInterval(()=>{const elapsed=(Date.now()-start)/1000;left=Math.max(0,Math.ceil(5-elapsed));$('count').textContent=left;$('progress').style.width=Math.min(100,elapsed/5*100)+'%';if(elapsed>=5){clearInterval(redirectTimer);redirect()}},150);};const redirect=()=>{if(!redirectTarget)return;clearInterval(redirectTimer);visits.push({id:p.id,name:p.n||'',at:new Date().toISOString(),type:'redirección local'});if(visits.length>10000)visits=visits.slice(-10000);saveVisits();location.replace(redirectTarget)};if(p.c){$('redirectTitle').textContent='Enlace protegido';$('redirectInfo').textContent='Introduce la contraseña para descifrar el destino.';$('count').textContent='🔒';$('goNow').textContent='Desbloquear';$('goNow').onclick=async()=>{const pass=prompt('Contraseña del enlace:');if(pass===null)return;try{const url=await decryptUrl({cipher:p.c,salt:p.s,iv:p.i},pass);finish(url)}catch{toast('Contraseña incorrecta o enlace dañado',true)}};if(!crypto.subtle)throw Error('Este enlace cifrado requiere HTTPS')}else finish(p.u)}catch(e){$('redirectTitle').textContent='No se puede abrir';$('redirectInfo').textContent=e.message;$('count').textContent='!';$('goNow').style.display='none'}return true}
+function diagnostics(){const checks=[['Almacenamiento local',(()=>{try{const k='vxra.test';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch{return false}})()],['Cifrado WebCrypto',!!crypto.subtle],['Generador de QR sin conexión',!!window.QRCode],['Conexión segura',isSecureContext],['Enlaces válidos',links.every(l=>!!validUrl(l.url))],['Datos de biblioteca',Array.isArray(links)],['Eventos de interfaz','activos']];$('diagnosticsResult').innerHTML=checks.map(([n,v])=>`<div>${v===true?'✓':v==='activos'?'✓':'⚠'} ${safeText(n)}: ${v===true||v==='activos'?'OK':'No disponible'}</div>`).join('');$('diagnosticsResult').classList.add('show')}
+function bind(){document.addEventListener('click',e=>{const nav=e.target.closest('[data-page]');if(nav){go(nav.dataset.page);return}const g=e.target.closest('[data-go]');if(g){resetForm();go(g.dataset.go);return}const a=e.target.closest('[data-action]');if(a){action(a.dataset.action,a.dataset.id);return}const t=e.target.closest('[data-template]');if(t){resetForm();const map={social:['Redes sociales','Redes sociales'],marketing:['Campaña de marketing','Marketing'],gaming:['Enlace de videojuegos','Videojuegos']};$('name').value=map[t.dataset.template][0];$('category').value=map[t.dataset.template][1];go('create')}});$('linkForm').addEventListener('submit',submitLink);$('resetForm').onclick=resetForm;$('nav').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.page)go(e.target.dataset.page)});$('librarySearch').oninput=renderLibrary;$('libraryFilter').onchange=renderLibrary;$('librarySort').onchange=renderLibrary;$('selectAll').onchange=e=>document.querySelectorAll('.select-link').forEach(c=>c.checked=e.target.checked);$('deleteSelected').onclick=()=>{const ids=Array.from(document.querySelectorAll('.select-link:checked'),x=>x.value);if(!ids.length)return toast('Selecciona enlaces para eliminar',true);if(confirm(`¿Eliminar ${ids.length} enlaces seleccionados?`)){links=links.filter(l=>!ids.includes(l.id));save();render();toast('Selección eliminada')}};$('themeBtn').onclick=()=>{prefs.theme=prefs.theme==='light'?'dark':'light';write(PREF,prefs);render()};$('copyGenerated').onclick=()=>copy(lastGenerated);$('qrGenerated').onclick=()=>qr(lastGenerated);$('testGenerated').onclick=()=>window.open(lastGenerated,'_blank','noopener,noreferrer');$('inspectCreate').onclick=()=>showInspect('inspectCreateResult',$('inspectUrl').value);$('inspectSecurity').onclick=()=>showInspect('securityResult',$('securityUrl').value);$('privacyToggle').onchange=e=>{prefs.privacy=e.target.checked;write(PREF,prefs);render()};$('setPin').onclick=setPin;$('lockNow').onclick=async()=>{if(!localStorage.getItem(PIN))return toast('Configura un PIN primero',true);await unlock()};$('removePin').onclick=async()=>{if(!localStorage.getItem(PIN))return toast('No hay PIN configurado');const pin=prompt('PIN actual:');if(pin===null)return;if(await hashPin(pin)!==localStorage.getItem(PIN))return toast('PIN incorrecto',true);localStorage.removeItem(PIN);render();toast('PIN eliminado')};$('clearVisits').onclick=()=>{if(confirm('¿Borrar todas las visitas locales?')){visits=[];saveVisits();render();toast('Historial eliminado')}};$('exportLibrary').onclick=exportJson;$('exportSecurity').onclick=exportJson;$('backupBtn').onclick=exportJson;$('csvBtn').onclick=exportCsv;$('importFile').onchange=e=>importFile(e.target.files[0]);$('diagnosticsBtn').onclick=diagnostics;$('wipeAll').onclick=()=>{if(confirm('¿ELIMINAR todos los enlaces? Esta acción no se puede deshacer.')&&prompt('Escribe ELIMINAR para confirmar:')==='ELIMINAR'){links=[];save();render();toast('Biblioteca vaciada')}};$('bulkCreate').onclick=()=>{const urls=$('bulkUrls').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!urls.length)return toast('Introduce una URL por línea',true);if(urls.length>100)return toast('Máximo 100 URLs por operación',true);let count=0;for(const raw of urls){const url=validUrl(raw);if(!url)continue;links.push({id:uid(),url,name:new URL(url).hostname,alias:'',category:'General',notes:'',favorite:false,expires:'',created:new Date().toISOString(),updated:new Date().toISOString(),protected:false});count++}save();render();$('bulkResult').textContent=`${count} de ${urls.length} enlaces creados.`;$('bulkResult').classList.add('show');toast(`${count} enlaces creados`)};$('buildUtm').onclick=()=>{const raw=validUrl($('utmUrl').value);if(!raw)return toast('Introduce una URL válida',true);const u=new URL(raw);for(const [id,key] of [['utmSource','utm_source'],['utmMedium','utm_medium'],['utmCampaign','utm_campaign'],['utmContent','utm_content']]){const val=$(id).value.trim();if(val)u.searchParams.set(key,val)}$('utmResult').innerHTML='<code>'+safeText(u.href)+'</code><div style="margin-top:10px"><button class="btn sm" id="copyUtm">Copiar URL</button></div>';$('utmResult').classList.add('show');$('copyUtm').onclick=()=>copy(u.href)};$('closeModal').onclick=closeModal;$('modalOverlay').onclick=e=>{if(e.target===$('modalOverlay')&&$('closeModal').style.display!=='none')closeModal()};$('quickSearch').onclick=()=>{go('library');$('librarySearch').focus()};document.addEventListener('keydown',e=>{if((e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName))||(e.ctrlKey&&e.key.toLowerCase()==='k')){e.preventDefault();go('library');$('librarySearch').focus()}if(e.key==='Escape'&&$('closeModal').style.display!=='none')closeModal()})}
+if(!startRedirect()){bind();render();if(localStorage.getItem(PIN))unlock()}
+})();
+</script></body></html>
