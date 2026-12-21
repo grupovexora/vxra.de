@@ -4,158 +4,494 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080914">
-<meta name="description" content="vxra.de — Link Delivery System de Grupo VeXora Guatemala.">
-<title>vxra.de — Link Delivery System</title>
+<meta name="description" content="VXRA.DE V3 PRO — Link Delivery System de Grupo VeXora Guatemala.">
+<title>Vxra.de — System Link Security</title>
 <style>
-:root{color-scheme:dark;--bg:#080914;--surface:#111426;--surface2:#0b0e1c;--line:#292e49;--purple:#9565ff;--cyan:#35d9f5;--text:#f4f6ff;--muted:#9aa4bf;--good:#65e6b0;--danger:#ff7893}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#39205e 0,transparent 33%),radial-gradient(ellipse at 90% 88%,#064052 0,transparent 30%),linear-gradient(145deg,#070811,#101222 55%,#070912);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:28px 16px 44px}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#8b5cf610 1px,transparent 1px),linear-gradient(90deg,#36d9f510 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
-button,input{font:inherit}.shell{position:relative;max-width:1040px;margin:auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px;padding:0 5px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:22px;background:linear-gradient(135deg,#713be5,#0c9ab8);border:1px solid #a78bfa;box-shadow:0 0 25px #7c3aed55;transform:skew(-6deg)}
-.brandname{font-size:29px;letter-spacing:-1.7px;font-weight:950}.brandname span{color:var(--cyan)}.brandmeta{font-size:9px;letter-spacing:2px;color:#aeb8d0;margin-top:2px}
-.status{font-size:11px;color:var(--good);border:1px solid #65e6b044;background:#65e6b00d;padding:8px 11px;border-radius:30px;white-space:nowrap}
-.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:18px;align-items:start}
-.card{border:1px solid #8b7cc344;border-radius:23px;background:linear-gradient(145deg,#17192bed,#0d1020f5);box-shadow:0 24px 80px #0008,inset 0 1px #ffffff0d;overflow:hidden}
-.maincard{padding:clamp(20px,4vw,34px);position:relative}.maincard:before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);box-shadow:0 0 18px var(--cyan)}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #8b5cf655;border-radius:30px;padding:7px 11px;color:#c9b8ff;background:#8b5cf611;font-size:10px;font-weight:750;letter-spacing:1.3px}
-h1{font-size:clamp(25px,4vw,34px);line-height:1.1;letter-spacing:-1.1px;margin:20px 0 9px}h1 em{font-style:normal;color:var(--cyan)}.lead{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 25px;max-width:570px}
-.field{margin:17px 0}.labelrow{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}label,.fieldlabel{font-size:11px;font-weight:800;letter-spacing:.8px;color:#dce2f2}.tiny{font-size:10px;color:#7f89a5;font-weight:500;letter-spacing:0}
-input[type=url],input[type=text],input[type=password]{width:100%;padding:14px 14px;border-radius:12px;border:1px solid #363b59;background:#090c19;color:#fff;font-size:14px;outline:none;transition:.2s;min-width:0}
-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #36d9f51a}
-.inputicon{position:relative}.inputicon input{padding-left:42px}.inputicon .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#7783a5;font-size:15px}
-.aliasbox{display:flex;align-items:center;border:1px solid #363b59;border-radius:12px;background:#090c19;overflow:hidden}.aliasbox:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #36d9f51a}.aliasprefix{padding-left:13px;color:var(--cyan);font-size:13px;white-space:nowrap;font-weight:750}.aliasbox input{border:0;background:transparent;box-shadow:none!important;padding-left:5px}
-.helper{font-size:11px;line-height:1.5;color:#7f89a5;margin:7px 1px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.optionbox{border:1px solid #303650;background:#0c1020;border-radius:14px;padding:14px;margin-top:17px}.optionhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.optiontitle{font-size:12px;font-weight:800}.optiondesc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
-.switch{appearance:none;width:42px;height:24px;border-radius:20px;background:#353b55;position:relative;cursor:pointer;flex:0 0 auto;transition:.2s}.switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}.switch:checked{background:linear-gradient(90deg,var(--purple),#218fb9)}.switch:checked:before{transform:translateX(18px)}
-.passwordrow{display:none;margin-top:13px}.passwordrow.show{display:block}.passwordinput{display:flex;gap:8px}.passwordinput input{flex:1}.smallbtn{border:1px solid #414663;background:#1b2035;color:#dbe3f7;border-radius:10px;padding:0 12px;font-size:11px;font-weight:750;cursor:pointer}
-.strength{height:4px;background:#252b43;border-radius:10px;margin-top:8px;overflow:hidden}.strength span{display:block;height:100%;width:0;transition:.2s;background:var(--danger)}.strengthtext{font-size:10px;color:#8490ad;margin-top:5px}
-.actions{display:flex;gap:10px;margin-top:23px}.primary{flex:1;border:0;border-radius:12px;padding:15px 17px;background:linear-gradient(100deg,#713be5,#247fc5 58%,#25c4d8);color:#fff;font-weight:850;font-size:13px;letter-spacing:.5px;cursor:pointer;box-shadow:0 9px 28px #2769c744;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}.ghost{border:1px solid #414663;background:#1b2035;color:#dbe3f7;border-radius:12px;padding:0 16px;font-size:12px;font-weight:750;cursor:pointer}
-.message{display:none;margin-top:14px;border-radius:11px;padding:11px 13px;font-size:12px;line-height:1.45}.message.error{display:block;color:#ffd7e1;background:#381b2b;border:1px solid #a94e78}.message.ok{display:block;color:#baf8dc;background:#102d29;border:1px solid #32876d}
-.result{display:none;margin-top:19px;border:1px solid #36d9f555;background:#080d1a;border-radius:15px;padding:15px}.resulttop{display:flex;align-items:center;justify-content:space-between;gap:8px}.resulttop strong{font-size:13px}.securepill{font-size:10px;color:var(--good);border:1px solid #65e6b044;border-radius:20px;padding:5px 8px}.resulturl{display:block;color:var(--cyan);font-weight:800;font-size:16px;margin:13px 0 4px;overflow-wrap:anywhere}.resultdest{font-size:10px;color:#78839f;overflow-wrap:anywhere;line-height:1.5}.resultbuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.resultbuttons button{padding:11px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer}.copybtn{border:0;color:#fff;background:linear-gradient(100deg,#713be5,#247fc5)}.newbtn{border:1px solid #414663;color:#dbe3f7;background:#1b2035}
-.side{padding:21px}.sidehead{font-size:12px;letter-spacing:1px;font-weight:850;color:#dce2f2}.sidehero{margin:17px 0;padding:17px;border:1px solid #45406c;border-radius:16px;background:radial-gradient(circle at 80% 10%,#274b6b55,transparent 50%),linear-gradient(145deg,#21183d,#101a2a)}.sidehero .big{font-size:24px;font-weight:950;letter-spacing:-1px}.sidehero .big span{color:var(--cyan)}.sidehero p{font-size:11px;color:#aeb9d2;line-height:1.5;margin:7px 0 0}
-.feature{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid #ffffff0d}.feature:last-child{border:0}.featureicon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:10px;background:#8b5cf61a;color:#c4aaff}.feature b{display:block;font-size:11px;margin:1px 0 4px}.feature small{display:block;color:#8993ad;font-size:10px;line-height:1.45}
-.disclaimer{font-size:10px;color:#77819c;line-height:1.55;margin:16px 2px 0}
-.footer{text-align:center;margin-top:22px;color:#77819c;font-size:10px;letter-spacing:1px}.footer b{color:#bba5ff}
-.gate,.loading{display:none;text-align:center}.gate{padding:14px 0}.gate .lock{font-size:38px;color:var(--cyan)}.gate input{text-align:center;max-width:340px}.ring{width:80px;height:80px;border-radius:50%;border:3px solid #ffffff12;border-top-color:var(--cyan);border-right-color:var(--purple);margin:30px auto 20px;animation:spin .9s linear infinite;box-shadow:0 0 28px #6d4cdb38}@keyframes spin{to{transform:rotate(360deg)}}.count{font-size:46px;color:white;font-weight:950;text-shadow:0 0 24px #36d9f577}.progress{height:5px;border-radius:10px;background:#ffffff12;overflow:hidden;margin:20px auto;max-width:300px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));animation:fill 5s linear forwards}@keyframes fill{to{width:100%}}
-.history{margin-top:17px}.historyhead{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:#dce2f2}.historylist{margin-top:8px}.historyitem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff0d}.historyitem span{font-size:11px;color:#aeb8d0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.historyitem button{border:0;background:transparent;color:var(--cyan);font-size:10px;cursor:pointer}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.topbar{align-items:flex-start}.status{font-size:9px}.side{padding:17px}}
-@media(max-width:460px){body{padding:17px 11px 30px}.brandname{font-size:25px}.mark{width:39px;height:39px}.brandmeta{font-size:8px;letter-spacing:1.4px}.status{padding:7px 8px}.grid2{grid-template-columns:1fr}.actions{flex-direction:column}.ghost{padding:13px}.resultbuttons{grid-template-columns:1fr}}
+:root{
+ --bg:#080914;--surface:#111426;--surface2:#0b0e1c;--line:#292e49;
+ --purple:#9565ff;--cyan:#35d9f5;--text:#f4f6ff;--muted:#9aa4bf;
+ --good:#65e6b0;--danger:#ff7893;--accent2:#247fc5;
+ --glow:rgba(53,217,245,.16)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:22px 14px 40px;color:var(--text);
+ background:radial-gradient(ellipse at 12% 8%,#39205e 0,transparent 33%),
+ radial-gradient(ellipse at 90% 88%,#064052 0,transparent 30%),
+ linear-gradient(145deg,#070811,#101222 55%,#070912);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
+ background-image:linear-gradient(#8b5cf610 1px,transparent 1px),
+ linear-gradient(90deg,#36d9f510 1px,transparent 1px);background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{position:relative;max-width:1240px;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px;padding:0 5px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:23px;
+ background:linear-gradient(135deg,#713be5,#0c9ab8);border:1px solid #a78bfa;
+ box-shadow:0 0 25px #7c3aed55;transform:skew(-6deg)}
+.brandname{font-size:29px;letter-spacing:-1.7px;font-weight:950}
+.brandname span{color:var(--cyan)}
+.brandmeta{font-size:9px;letter-spacing:2px;color:#aeb8d0;margin-top:2px}
+.topright{display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.status{font-size:10px;color:var(--good);border:1px solid #65e6b044;background:#65e6b00d;padding:8px 11px;border-radius:30px;white-space:nowrap}
+.userchip{font-size:10px;border:1px solid var(--line);background:#0b1020;padding:8px 11px;border-radius:30px;color:#cbd4eb}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.65fr);gap:18px;align-items:start}
+.card{border:1px solid #8b7cc344;border-radius:23px;background:linear-gradient(145deg,#17192bed,#0d1020f5);
+ box-shadow:0 24px 80px #0008,inset 0 1px #ffffff0d;overflow:hidden}
+.maincard{padding:clamp(17px,3.5vw,30px);position:relative;min-height:600px}
+.maincard:before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;
+ background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);box-shadow:0 0 18px var(--cyan)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #8b5cf655;border-radius:30px;
+ padding:7px 11px;color:#c9b8ff;background:#8b5cf611;font-size:10px;font-weight:750;letter-spacing:1.3px}
+h1{font-size:clamp(25px,4vw,34px);line-height:1.1;letter-spacing:-1.1px;margin:17px 0 9px}
+h1 em{font-style:normal;color:var(--cyan)}
+.lead{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 22px;max-width:680px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 23px}
+.nav button,.tabbtn{border:1px solid #343a58;background:#0b1020;color:#aeb8d0;border-radius:10px;
+ padding:9px 11px;font-size:10px;font-weight:800}
+.nav button.active,.tabbtn.active{background:linear-gradient(100deg,#713be5,#247fc5);color:#fff;border-color:transparent}
+.field{margin:14px 0}
+.labelrow{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+label,.fieldlabel{font-size:10px;font-weight:800;letter-spacing:.8px;color:#dce2f2}
+.tiny{font-size:10px;color:#7f89a5;font-weight:500;letter-spacing:0}
+input[type=url],input[type=text],input[type=password],input[type=email],input[type=search],input[type=datetime-local],select{
+ width:100%;padding:12px 13px;border-radius:11px;border:1px solid #363b59;background:#090c19;
+ color:#fff;font-size:13px;outline:none;min-width:0}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #36d9f51a}
+.aliasbox{display:flex;align-items:center;border:1px solid #363b59;border-radius:11px;background:#090c19;overflow:hidden}
+.aliasprefix{padding-left:13px;color:var(--cyan);font-size:12px;white-space:nowrap;font-weight:750}
+.aliasbox input{border:0;background:transparent;box-shadow:none!important;padding-left:5px}
+.helper{font-size:10px;line-height:1.5;color:#7f89a5;margin:7px 1px 0}
+.optionbox,.panel{border:1px solid #303650;background:#0c1020;border-radius:14px;padding:14px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.primary{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(100deg,#713be5,#247fc5 58%,#25c4d8);
+ color:#fff;font-weight:850;font-size:11px;letter-spacing:.4px;box-shadow:0 9px 28px #2769c744}
+.primary:hover{filter:brightness(1.1)}
+.ghost,.smallbtn{border:1px solid #414663;background:#1b2035;color:#dbe3f7;border-radius:10px;padding:10px 12px;font-size:10px;font-weight:750}
+.dangerbtn{border-color:#91425b;background:#351a2a;color:#ffd9e3}
+.message{display:none;margin-top:12px;border-radius:10px;padding:10px 12px;font-size:11px;line-height:1.45}
+.message.error{display:block;color:#ffd7e1;background:#381b2b;border:1px solid #a94e78}
+.message.ok{display:block;color:#baf8dc;background:#102d29;border:1px solid #32876d}
+.notice{font-size:10px;color:#e8c982;line-height:1.5;border:1px solid #80652c55;background:#4a37151c;padding:10px;border-radius:10px;margin-top:12px}
+.preview{display:flex;gap:12px;align-items:center;border:1px solid #343a58;background:#090c19;border-radius:12px;padding:12px;margin-top:12px}
+.previewicon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#713be5,#247fc5);display:grid;place-items:center;font-weight:900}
+.preview strong{font-size:12px;display:block}
+.preview small{font-size:10px;color:#8993ad;overflow-wrap:anywhere}
+.result{display:none;margin-top:17px;border:1px solid #36d9f555;background:#080d1a;border-radius:14px;padding:14px}
+.resulturl{display:block;color:var(--cyan);font-weight:800;font-size:15px;margin:10px 0 4px;overflow-wrap:anywhere}
+.resultdest{font-size:10px;color:#78839f;overflow-wrap:anywhere;line-height:1.5}
+.resultbuttons{display:flex;gap:8px;margin-top:12px}
+.resultbuttons button{flex:1;padding:10px;border-radius:9px;font-size:10px;font-weight:800}
+.copybtn{border:0;color:#fff;background:linear-gradient(100deg,#713be5,#247fc5)}
+.newbtn{border:1px solid #414663;color:#dbe3f7;background:#1b2035}
+.side{padding:19px}
+.sidehead{font-size:11px;letter-spacing:1px;font-weight:850;color:#dce2f2}
+.sidehero{margin:15px 0;padding:16px;border:1px solid #45406c;border-radius:15px;
+ background:radial-gradient(circle at 80% 10%,#274b6b55,transparent 50%),linear-gradient(145deg,#21183d,#101a2a)}
+.sidehero .big{font-size:24px;font-weight:950;letter-spacing:-1px}
+.sidehero .big span{color:var(--cyan)}
+.sidehero p{font-size:10px;color:#aeb9d2;line-height:1.5;margin:7px 0 0}
+.feature{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff0d}
+.featureicon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#8b5cf61a;color:#c4aaff}
+.feature b{display:block;font-size:10px;margin:1px 0 4px}
+.feature small{display:block;color:#8993ad;font-size:9px;line-height:1.45}
+.footer{text-align:center;margin-top:20px;color:#77819c;font-size:9px;letter-spacing:1px}
+.footer b{color:#bba5ff}
+.hidden{display:none!important}
+.stat{background:#0a0e1d;border:1px solid #303650;border-radius:12px;padding:12px;min-width:0}
+.stat b{font-size:22px;color:var(--cyan);display:block;overflow-wrap:anywhere}
+.stat small{font-size:9px;color:#8993ad}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tablewrap{overflow:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff12;font-size:10px;vertical-align:top}
+th{color:#8f9ab6;letter-spacing:.5px}
+td{color:#dce2f2}
+td button{margin:2px}
+.smallbtn{padding:7px 9px;font-size:9px}
+.qrbox{display:grid;place-items:center;min-height:235px;background:#fff;border-radius:14px;padding:14px;margin:12px auto;max-width:280px;color:#555}
+.qrbox img,.qrbox canvas{max-width:100%;height:auto}
+.colorrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.colorrow input{width:48px;height:38px;padding:2px;border:1px solid #363b59;background:#090c19;border-radius:8px}
+.checkline{display:flex;align-items:center;gap:8px;color:#cbd4eb;font-size:11px}
+.checkline input{accent-color:var(--purple)}
+.kpi{font-size:11px;color:#cbd4eb;margin:7px 0}
+.kpi span{color:var(--cyan);font-weight:800}
+.bar{height:8px;border-radius:20px;background:#252a40;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px}
+.muted{color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.api{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#070a14;border:1px solid #303650;padding:12px;border-radius:10px;color:#9feaf6}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{order:2}.statgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){body{padding:14px 9px 25px}.brandname{font-size:25px}.mark{width:39px;height:39px}.brandmeta{font-size:8px;letter-spacing:1.3px}.grid2,.grid3{grid-template-columns:1fr}.actions{flex-direction:column}.actions button{width:100%}.resultbuttons{flex-direction:column}.topbar{align-items:flex-start}.status{font-size:8px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="topbar">
-  <div class="brand"><div class="mark">V</div><div><div class="brandname">vxra<span>.</span>de</div><div class="brandmeta">GRUPO VEXORA GUATEMALA</div></div></div>
-  <div class="status">● SISTEMA EN LÍNEA · DEMO</div>
+ <div class="brand"><div class="mark">V</div><div><div class="brandname">vxra<span>.</span>de</div><div class="brandmeta">GRUPO VEXORA GUATEMALA</div></div></div>
+ <div class="topright"><div class="status">● V3 PRO · System Online</div><div class="userchip" id="topUser">Visitante</div></div>
 </header>
 <div class="layout">
 <main class="card maincard">
-  <section id="creator">
-    <div class="eyebrow">✦ LINK DELIVERY SYSTEM</div>
-    <h1>Comparte más.<br><em>Conecta mejor.</em></h1>
-    <p class="lead">Crea un enlace personalizado para tu marca, tu comunidad o tus clientes. Añade una capa de privacidad con contraseña cuando lo necesites.</p>
-    <form id="form" novalidate>
-      <div class="field">
-        <div class="labelrow"><label for="destination">URL DE DESTINO</label><span class="tiny">HTTP / HTTPS</span></div>
-        <div class="inputicon"><span class="ico">↗</span><input id="destination" type="url" placeholder="https://tusitio.com/pagina" required></div>
-      </div>
-      <div class="field">
-        <div class="labelrow"><label for="alias">TU ALIAS PERSONALIZADO</label><span class="tiny">2–40 CARACTERES</span></div>
-        <div class="aliasbox"><span class="aliasprefix">vxra.de/</span><input id="alias" type="text" placeholder="mi-enlace" maxlength="40" autocomplete="off" required></div>
-        <p class="helper">Usa letras, números, guion o guion bajo. Ejemplo: <b>vxra.de/mi-tienda</b></p>
-      </div>
-      <div class="optionbox">
-        <div class="optionhead"><div><div class="optiontitle">🔐 Protección con contraseña</div><div class="optiondesc">Solicita una clave antes de abrir el destino.</div></div><input class="switch" type="checkbox" id="protect" aria-label="Activar protección con contraseña"></div>
-        <div class="passwordrow" id="passwordRow">
-          <div class="labelrow"><label for="password">CONTRASEÑA DE ACCESO</label><span class="tiny">MÍNIMO 8 CARACTERES</span></div>
-          <div class="passwordinput"><input id="password" type="password" placeholder="Crea una contraseña segura" minlength="8" autocomplete="new-password"><button class="smallbtn" type="button" id="showPassword">VER</button></div>
-          <div class="strength"><span id="strengthBar"></span></div><div class="strengthtext" id="strengthText">La contraseña no se guarda en texto visible.</div>
-        </div>
-      </div>
-      <div class="actions"><button class="primary" type="submit">⚡ GENERAR MI ENLACE</button><button class="ghost" type="reset" id="clear">LIMPIAR</button></div>
-      <div id="formMessage" class="message" role="alert"></div>
-    </form>
-    <div class="result" id="result">
-      <div class="resulttop"><strong>✓ Enlace preparado</strong><span class="securepill" id="securityPill">LISTO</span></div>
-      <a class="resulturl" id="resultUrl" href="#" target="_blank" rel="noopener"></a>
-      <div class="resultdest" id="resultDest"></div>
-      <div class="resultbuttons"><button class="copybtn" id="copy" type="button">COPIAR ENLACE</button><button class="newbtn" id="newLink" type="button">CREAR OTRO</button></div>
-    </div>
-    <p class="disclaimer">Aviso: esta es una demostración HTML estática. Los alias se incorporan al enlace, pero no se registran ni se reservan globalmente. Para publicar rutas reales como <b>vxra.de/oferta</b>, gestionar alias únicos y evitar que cualquiera manipule enlaces, se necesita un servicio de redirección/backend.</p>
-  </section>
-  <section class="gate" id="gate">
-    <div class="lock">▣</div><h1>Acceso protegido</h1><p class="lead">Este enlace está protegido por su propietario. Introduce la contraseña para continuar.</p>
-    <input id="unlockPassword" type="password" placeholder="Contraseña de acceso" autocomplete="current-password">
-    <button class="primary" id="unlock" type="button">DESBLOQUEAR DESTINO</button>
-    <div id="gateMessage" class="message" role="alert"></div>
-  </section>
-  <section class="loading" id="loading">
-    <div class="ring"></div><h1>Conectando con tu destino...</h1><p class="lead">La experiencia VeXora te llevará a tu página en unos segundos.</p>
-    <div class="count" id="count">5</div><div class="progress"><span></span></div><div class="tiny">CONEXIÓN SEGURA · VXRA.DE</div>
-  </section>
+<nav class="nav" aria-label="Secciones">
+ <button class="active" data-view="create">✦ CREAR</button>
+ <button data-view="links">↗ MIS ENLACES</button>
+ <button data-view="analytics">◫ ANALYTICS</button>
+ <button data-view="qr">▦ QR STUDIO</button>
+ <button data-view="account">♙ CUENTA</button>
+ <button data-view="admin">⌘ ADMIN</button>
+ <button data-view="settings">⚙ AJUSTES</button>
+ <button data-view="api">⌁ API DEMO</button>
+</nav>
+
+<section id="createView">
+ <div class="eyebrow">✦ VXRA LINK DELIVERY SYSTEM V3 PRO</div>
+ <h1>Comparte más.<br><em>Conecta mejor.</em></h1>
+ <p class="lead">Crea enlaces personalizados, configura vencimientos, consulta estadísticas y genera códigos QR desde una experiencia VeXora.</p>
+ <form id="createForm" novalidate>
+  <div class="field"><div class="labelrow"><label for="destination">URL DE DESTINO</label><span class="tiny">HTTP / HTTPS</span></div><input id="destination" type="url" placeholder="https://tusitio.com/pagina" required></div>
+  <div class="field"><div class="labelrow"><label for="alias">ALIAS PERSONALIZADO</label><span class="tiny">2–40 CARACTERES</span></div><div class="aliasbox"><span class="aliasprefix">vxra.de/</span><input id="alias" type="text" maxlength="40" placeholder="mi-enlace" autocomplete="off" required></div><p class="helper" id="aliasHint">Letras, números, guion y guion bajo.</p></div>
+  <div class="grid2">
+   <div class="field"><label for="expiry">VENCIMIENTO (OPCIONAL)</label><input id="expiry" type="datetime-local"><p class="helper">El enlace se marcará vencido al superar esta fecha.</p></div>
+   <div class="field"><label for="linkPassword">CONTRASEÑA DEL ENLACE (OPCIONAL)</label><input id="linkPassword" type="password" maxlength="80" placeholder="Protección demo"><p class="helper">La protección local no sustituye controles de servidor.</p></div>
+  </div>
+  <div class="preview"><div class="previewicon">V</div><div><strong id="previewTitle">Vista previa de tu enlace</strong><small id="previewDesc">El dominio de destino aparecerá aquí.</small></div></div>
+  <div class="actions"><button class="primary" type="submit">⚡ GENERAR ENLACE</button><button class="ghost" type="reset" id="clearCreate">LIMPIAR</button></div>
+  <div id="formMessage" class="message" role="alert"></div>
+ </form>
+ <div class="result" id="result"><strong>✓ Enlace creado</strong><a class="resulturl" id="resultUrl" href="#" target="_blank" rel="noopener"></a><div class="resultdest" id="resultDest"></div><div class="resultbuttons"><button class="copybtn" id="copyLink" type="button">COPIAR ENLACE</button><button class="newbtn" id="resultQR" type="button">CREAR QR</button></div></div>
+ <div class="notice">Demo local: este archivo genera direcciones con parámetro y solo puede resolverlas en el mismo navegador donde se guardaron. Para enlaces públicos reales necesitas dominio, backend y base de datos.</div>
+</section>
+
+<section id="linksView" class="hidden">
+ <div class="eyebrow">↗ LINK MANAGER</div><h1>Mis <em>enlaces.</em></h1><p class="lead">Busca, filtra, pausa, edita o elimina tus enlaces locales.</p>
+ <div class="grid2"><div class="field"><input id="linkSearch" type="search" placeholder="Buscar alias o destino..."></div><div class="field"><select id="linkFilter"><option value="all">Todos los estados</option><option value="active">Activos</option><option value="paused">Pausados</option><option value="expired">Vencidos</option></select></div></div>
+ <div class="tablewrap"><table><thead><tr><th>ALIAS / URL</th><th>ESTADO</th><th>VISITAS</th><th>VENCE</th><th>ACCIONES</th></tr></thead><tbody id="linksRows"></tbody></table></div>
+ <div id="linksMessage" class="message"></div>
+</section>
+
+<section id="analyticsView" class="hidden">
+ <div class="eyebrow">◫ VXRA ANALYTICS</div><h1>Datos que <em>conectan.</em></h1><p class="lead">Resumen de actividad de los enlaces almacenados en este navegador.</p>
+ <div class="statgrid">
+  <div class="stat"><b id="statTotal">0</b><small>ENLACES TOTALES</small></div>
+  <div class="stat"><b id="statActive">0</b><small>ENLACES ACTIVOS</small></div>
+  <div class="stat"><b id="statClicks">0</b><small>VISITAS REGISTRADAS</small></div>
+  <div class="stat"><b id="statOwners">0</b><small>CUENTAS LOCALES</small></div>
+ </div>
+ <div class="panel"><div class="labelrow"><b>RENDIMIENTO POR ENLACE</b><span class="tiny">Acumulado local</span></div><div id="analyticsBars"></div></div>
+ <div class="panel"><b>ACTIVIDAD RECIENTE</b><div class="tablewrap"><table><thead><tr><th>FECHA</th><th>ALIAS</th><th>EVENTO</th></tr></thead><tbody id="eventRows"></tbody></table></div></div>
+ <p class="helper">Las visitas solo se contabilizan cuando un enlace de demostración se abre y se resuelve en este mismo navegador. No se recopilan IP ni geolocalización.</p>
+</section>
+
+<section id="qrView" class="hidden">
+ <div class="eyebrow">▦ VXRA QR STUDIO PRO</div><h1>Tu enlace.<br><em>En código QR.</em></h1><p class="lead">Genera y descarga códigos QR con los colores de tu marca.</p>
+ <div class="field"><label for="qrTarget">URL PARA EL QR</label><input id="qrTarget" type="url" placeholder="Pega aquí una URL"></div>
+ <div class="grid2">
+  <div class="field"><label for="qrDark">COLOR DEL QR</label><div class="colorrow"><input id="qrDark" type="color" value="#080914"><span class="tiny">Módulos</span></div></div>
+  <div class="field"><label for="qrLight">FONDO</label><div class="colorrow"><input id="qrLight" type="color" value="#ffffff"><span class="tiny">Fondo</span></div></div>
+ </div>
+ <div class="grid2"><div class="field"><label for="qrSize">TAMAÑO</label><select id="qrSize"><option value="180">180 × 180</option><option value="220" selected>220 × 220</option><option value="300">300 × 300</option><option value="400">400 × 400</option></select></div><div class="field"><label for="qrLabel">TEXTO DE MARCA</label><input id="qrLabel" type="text" maxlength="24" placeholder="GRUPO VEXORA"></div></div>
+ <div class="qrbox" id="qrBox"><span>Tu QR aparecerá aquí</span></div>
+ <div class="actions"><button class="primary" id="makeQR" type="button">GENERAR QR</button><button class="ghost" id="downloadQR" type="button">DESCARGAR PNG</button></div>
+ <p class="helper">La librería QR se carga desde CDN. Se requiere conexión a internet para generarlo.</p>
+</section>
+
+<section id="accountView" class="hidden">
+ <div class="eyebrow">♙ VXRA IDENTITY</div><h1>Tu cuenta <em>VeXora.</em></h1><p class="lead">Crea un perfil local para separar tus enlaces dentro de este navegador.</p>
+ <div id="signedOut">
+  <div class="tabs"><button class="tabbtn active" data-account-tab="login">INICIAR SESIÓN</button><button class="tabbtn" data-account-tab="register">REGISTRARSE</button></div>
+  <div id="loginForm" class="panel">
+   <div class="field"><label for="loginEmail">CORREO</label><input id="loginEmail" type="email" autocomplete="username" placeholder="correo@ejemplo.com"></div>
+   <div class="field"><label for="loginPassword">CONTRASEÑA</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña"></div>
+   <button class="primary" id="loginBtn" type="button">INICIAR SESIÓN</button><div class="message" id="loginMessage"></div>
+  </div>
+  <div id="registerForm" class="panel hidden">
+   <div class="field"><label for="regName">NOMBRE</label><input id="regName" type="text" maxlength="50" placeholder="Tu nombre"></div>
+   <div class="field"><label for="regEmail">CORREO</label><input id="regEmail" type="email" placeholder="correo@ejemplo.com"></div>
+   <div class="field"><label for="regPassword">CONTRASEÑA (MÍNIMO 8 CARACTERES)</label><input id="regPassword" type="password" minlength="8" placeholder="Crea una contraseña"></div>
+   <button class="primary" id="registerBtn" type="button">CREAR CUENTA LOCAL</button><div class="message" id="registerMessage"></div>
+  </div>
+  <div class="notice">Las cuentas se guardan en localStorage. El hash de contraseña en el navegador no equivale a autenticación de servidor y no protege frente a quien controle el dispositivo.</div>
+ </div>
+ <div id="signedIn" class="panel hidden"><div class="eyebrow">SESIÓN LOCAL ACTIVA</div><h2 id="profileName"></h2><p class="muted" id="profileEmail"></p><div class="actions"><button class="ghost" id="logoutBtn" type="button">CERRAR SESIÓN</button></div></div>
+</section>
+
+<section id="adminView" class="hidden">
+ <div class="eyebrow">⌘ VXRA CONTROL CENTER</div><h1>Panel <em>administrativo.</em></h1><p class="lead">Resumen global de los datos disponibles en este navegador.</p>
+ <div id="adminGate" class="panel"><b>Acceso de demostración</b><p class="helper">Crea una cuenta local e inicia sesión para abrir el panel. Esta comprobación no es seguridad real.</p><button class="primary" id="goAccount" type="button">IR A CUENTA</button></div>
+ <div id="adminContent" class="hidden">
+  <div class="statgrid"><div class="stat"><b id="adminLinks">0</b><small>ENLACES</small></div><div class="stat"><b id="adminClicks">0</b><small>VISITAS</small></div><div class="stat"><b id="adminUsers">0</b><small>CUENTAS LOCALES</small></div><div class="stat"><b id="adminExpired">0</b><small>VENCIDOS</small></div></div>
+  <div class="actions"><button class="ghost" id="exportCSV" type="button">EXPORTAR CSV</button><button class="ghost" id="exportJSON" type="button">RESPALDAR JSON</button><button class="ghost dangerbtn" id="clearEvents" type="button">BORRAR EVENTOS</button></div>
+  <div class="panel"><b>GESTIÓN DE ENLACES</b><div class="tablewrap"><table><thead><tr><th>PROPIETARIO</th><th>ALIAS</th><th>DESTINO</th><th>VISITAS</th><th>ESTADO</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
+  <div class="notice">En esta demo, cualquier cuenta local que haya iniciado sesión puede ver este panel. Un administrador real debe validarse en el servidor con roles y permisos.</div>
+ </div>
+</section>
+
+<section id="settingsView" class="hidden">
+ <div class="eyebrow">⚙ VXRA CUSTOMIZATION</div><h1>Personaliza tu <em>experiencia.</em></h1><p class="lead">Ajusta el color de acento de la interfaz en este navegador.</p>
+ <div class="panel"><b>COLOR DE IDENTIDAD</b><div class="colorrow" style="margin-top:12px"><input id="accentColor" type="color" value="#9565ff"><span class="tiny">Acento principal</span></div><div class="actions"><button class="primary" id="saveTheme" type="button">GUARDAR TEMA</button><button class="ghost" id="resetTheme" type="button">RESTAURAR</button></div><div class="message" id="themeMessage"></div></div>
+ <div class="panel"><b>PRIVACIDAD Y DATOS</b><p class="helper">Los datos se guardan en el almacenamiento local de este navegador. Borrar los datos del sitio puede eliminarlos permanentemente.</p><button class="ghost dangerbtn" id="eraseAll" type="button">BORRAR TODOS LOS DATOS LOCALES</button></div>
+</section>
+
+<section id="apiView" class="hidden">
+ <div class="eyebrow">⌁ VXRA LOCAL API</div><h1>API de <em>demostración.</em></h1><p class="lead">Consulta los métodos JavaScript disponibles en la consola del navegador. No es una API HTTP pública.</p>
+ <div class="api">window.VXRA_API.list()
+window.VXRA_API.get("mi-alias")
+window.VXRA_API.create({
+  alias: "mi-alias",
+  target: "https://ejemplo.com",
+  expiresAt: null
+})
+window.VXRA_API.remove("mi-alias")</div>
+ <div class="actions"><button class="primary" id="apiList" type="button">PROBAR LIST()</button><button class="ghost" id="apiCreate" type="button">CREAR EJEMPLO</button></div>
+ <div class="panel"><b>RESPUESTA</b><pre class="api" id="apiOutput">Esperando una operación...</pre></div>
+ <div class="notice">La API solo opera sobre los datos locales del navegador y está disponible desde scripts de esta página. No tiene autenticación de servidor, CORS ni endpoint remoto.</div>
+</section>
 </main>
+
 <aside class="card side">
-  <div class="sidehead">EL UNIVERSO VXRA.DE</div>
-  <div class="sidehero"><div class="big">vxra<span>.</span>de</div><p>Un punto de conexión para compartir tus enlaces con estilo VeXora.</p></div>
-  <div class="feature"><div class="featureicon">✦</div><div><b>Alias personalizados</b><small>Presenta tus enlaces con nombres fáciles de recordar.</small></div></div>
-  <div class="feature"><div class="featureicon">⌑</div><div><b>Privacidad cifrada</b><small>Protección opcional con cifrado AES-GCM en este prototipo.</small></div></div>
-  <div class="feature"><div class="featureicon">◷</div><div><b>Redirección animada</b><small>Una transición de cinco segundos con identidad visual VeXora.</small></div></div>
-  <div class="feature"><div class="featureicon">▣</div><div><b>Diseño adaptable</b><small>Interfaz preparada para pantallas móviles y escritorio.</small></div></div>
-  <div class="history"><div class="historyhead"><span>ENLACES RECIENTES</span><button class="smallbtn" id="clearHistory" type="button">BORRAR</button></div><div class="historylist" id="historyList"><p class="helper">Tus enlaces creados en este navegador aparecerán aquí.</p></div></div>
+ <div class="sidehead">EL UNIVERSO VXRA.DE</div>
+ <div class="sidehero"><div class="big">vxra<span>.</span>de</div><p>Un punto de conexión para compartir tus enlaces con estilo VeXora.</p></div>
+ <div class="feature"><div class="featureicon">◫</div><div><b>VXRA Analytics</b><small>Consulta visitas y rendimiento de tus enlaces.</small></div></div>
+ <div class="feature"><div class="featureicon">▦</div><div><b>QR Studio PRO</b><small>Crea códigos QR personalizados y descárgalos.</small></div></div>
+ <div class="feature"><div class="featureicon">⌁</div><div><b>Local API</b><small>Prueba métodos JavaScript desde tu navegador.</small></div></div>
+ <div class="feature"><div class="featureicon">◈</div><div><b>Link Security</b><small>Validación de destinos, estados y vencimientos.</small></div></div>
+ <div class="notice">VXRA.DE V3 PRO · DEMO LOCAL. Para producción se requiere backend y controles de seguridad del lado del servidor.</div>
 </aside>
 </div>
-<footer class="footer">POWERED BY <b>GRUPO VEXORA GUATEMALA</b> · VXRA.DE</footer>
+<footer class="footer">POWERED BY <b>GRUPO VEXORA GUATEMALA</b> · VXRA.DE V3 PRO</footer>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const $=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder();
-const creator=$('creator'),gate=$('gate'),loading=$('loading');
-function validHttp(v){try{const u=new URL(v);return (u.protocol==='https:'||u.protocol==='http:')&&!!u.hostname}catch(e){return false}}
-function b64url(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function fromB64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const raw=atob(s);return Uint8Array.from(raw,c=>c.charCodeAt(0))}
-async function keyFromPassword(password,salt){const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-async function encryptDestination(target,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await keyFromPassword(password,salt);const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(target));return{s:b64url(salt),i:b64url(iv),c:b64url(new Uint8Array(cipher))}}
-async function decryptDestination(p,password){const salt=fromB64url(p.s),iv=fromB64url(p.i),cipher=fromB64url(p.c),key=await keyFromPassword(password,salt);return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher))}
-function message(el,txt,type='error'){el.className='message '+type;el.textContent=txt}
-function setStrength(p){let score=0;if(p.length>=8)score++;if(p.length>=12)score++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p))score++;if(/\d/.test(p))score++;if(/[^A-Za-z0-9]/.test(p))score++;const widths=['0%','20%','40%','60%','80%','100%'];$('strengthBar').style.width=widths[score];$('strengthBar').style.background=score<2?'#ff7893':score<4?'#e8b75d':'#65e6b0';$('strengthText').textContent=p.length?(score<2?'Contraseña débil':score<4?'Contraseña moderada':'Contraseña fuerte'):'La contraseña no se guarda en texto visible.'}
-$('protect').addEventListener('change',()=>{$('passwordRow').classList.toggle('show',$('protect').checked);$('password').required=$('protect').checked});
-$('password').addEventListener('input',e=>setStrength(e.target.value));
-$('showPassword').addEventListener('click',()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('showPassword').textContent=p.type==='password'?'VER':'OCULTAR'});
-function loadHistory(){let items=[];try{items=JSON.parse(localStorage.getItem('vxra_history')||'[]')}catch(e){}const host=$('historyList');host.innerHTML='';if(!items.length){host.innerHTML='<p class="helper">Tus enlaces creados en este navegador aparecerán aquí.</p>';return}items.slice(0,5).forEach(item=>{const row=document.createElement('div');row.className='historyitem';const name=document.createElement('span');name.textContent='vxra.de/'+item.alias;const open=document.createElement('button');open.textContent='ABRIR ↗';open.addEventListener('click',()=>window.open(item.url,'_blank','noopener'));row.append(name,open);host.append(row)})}
-function saveHistory(alias,url){try{let items=JSON.parse(localStorage.getItem('vxra_history')||'[]');items=[{alias,url},...items.filter(x=>x.url!==url)].slice(0,5);localStorage.setItem('vxra_history',JSON.stringify(items))}catch(e){}loadHistory()}
-$('form').addEventListener('submit',async e=>{
- e.preventDefault();$('formMessage').className='message';$('result').style.display='none';
- const target=$('destination').value.trim(),alias=$('alias').value.trim(),protect=$('protect').checked,password=$('password').value;
- if(!validHttp(target)){message($('formMessage'),'Escribe una URL válida que comience con https:// o http://.');return}
- if(!/^[A-Za-z0-9_-]{2,40}$/.test(alias)){message($('formMessage'),'El alias debe tener entre 2 y 40 caracteres: letras, números, guion o guion bajo.');return}
- if(protect&&password.length<8){message($('formMessage'),'La contraseña debe tener al menos 8 caracteres.');return}
- if(protect&&!window.crypto?.subtle){message($('formMessage'),'Tu navegador no ofrece cifrado seguro. Abre el archivo mediante HTTPS para usar contraseñas.');return}
- const submit=e.submitter;submit.disabled=true;submit.textContent='GENERANDO...';
- try{
-  const q=new URLSearchParams({a:alias});
-  if(protect){const p=await encryptDestination(target,password);q.set('p','1');q.set('s',p.s);q.set('i',p.i);q.set('c',p.c)}
-  else q.set('u',b64url(enc.encode(target)));
-  const link=location.origin+location.pathname+'?'+q.toString();
-  $('resultUrl').href=link;$('resultUrl').textContent=location.host+'/'+alias;
-  $('resultDest').textContent='Destino: '+target;
-  $('securityPill').textContent=protect?'🔒 PROTEGIDO':'✓ SIN CONTRASEÑA';
-  $('result').style.display='block';$('copy').textContent='COPIAR ENLACE';saveHistory(alias,link);
-  message($('formMessage'),'Tu enlace se generó correctamente.','ok');
- }catch(err){message($('formMessage'),'No se pudo generar el enlace. Comprueba que estás usando un navegador moderno y HTTPS.')}
- finally{submit.disabled=false;submit.textContent='⚡ GENERAR MI ENLACE'}
+(()=> {
+"use strict";
+const $=id=>document.getElementById(id);
+const KEYS={links:"vxra_v3_links",users:"vxra_v3_users",events:"vxra_v3_events",session:"vxra_v3_session",theme:"vxra_v3_theme"};
+let currentShort="";
+const now=()=>new Date().toISOString();
+const read=(key,fallback=[])=>{try{const x=JSON.parse(localStorage.getItem(key));return x??fallback}catch{return fallback}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const links=()=>read(KEYS.links,[]);
+const users=()=>read(KEYS.users,[]);
+const events=()=>read(KEYS.events,[]);
+const session=()=>sessionStorage.getItem(KEYS.session)||"";
+const currentUser=()=>users().find(u=>u.id===session())||null;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const validHttp=value=>{try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)&&!!u.hostname&&!u.username&&!u.password}catch{return false}};
+const expired=x=>!!x.expiresAt&&Date.parse(x.expiresAt)<=Date.now();
+const active=x=>x.status!=="paused"&&!expired(x);
+const safeText=s=>String(s??"");
+function msg(el,text,kind="error"){el.className="message "+kind;el.textContent=text}
+function clearMsg(el){el.className="message";el.textContent=""}
+function cleanAlias(s){return s.trim().replace(/\s+/g,"-")}
+function shortUrl(alias){return location.origin+location.pathname+"?vxra="+encodeURIComponent(alias)}
+function log(alias,event){const a=events();a.unshift({at:now(),alias,event});write(KEYS.events,a.slice(0,500))}
+function ownerName(id){return users().find(u=>u.id===id)?.name||"Cuenta eliminada"}
+function nav(view){
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ ["create","links","analytics","qr","account","admin","settings","api"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));
+ if(view==="links")renderLinks();if(view==="analytics")renderAnalytics();if(view==="account")renderAccount();
+ if(view==="admin")renderAdmin();if(view==="settings")loadTheme();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>nav(b.dataset.view)));
+function refreshHeader(){$("topUser").textContent=currentUser()?currentUser().name:"Visitante"}
+function updatePreview(){
+ const v=$("destination").value.trim();
+ try{const u=new URL(v);$("previewTitle").textContent=u.hostname;$("previewDesc").textContent=u.href}
+ catch{$("previewTitle").textContent="Vista previa de tu enlace";$("previewDesc").textContent="El dominio de destino aparecerá aquí."}
+}
+$("destination").addEventListener("input",updatePreview);
+$("alias").addEventListener("input",()=>{
+ $("alias").value=cleanAlias($("alias").value);
+ const a=$("alias").value.toLowerCase();
+ const exists=links().some(x=>x.alias.toLowerCase()===a);
+ $("aliasHint").textContent=exists?"Ese alias ya existe en este navegador.":"Alias disponible en este navegador (sujeto a confirmación).";
+ $("aliasHint").style.color=exists?"#ff7893":"#7f89a5";
 });
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('resultUrl').href);$('copy').textContent='✓ COPIADO'}catch(e){prompt('Copia tu enlace:',$('resultUrl').href)}});
-$('newLink').addEventListener('click',()=>{$('form').reset();$('passwordRow').classList.remove('show');$('password').required=false;$('result').style.display='none';$('formMessage').className='message';$('destination').focus()});
-$('clear').addEventListener('click',()=>{setTimeout(()=>{$('passwordRow').classList.remove('show');$('password').required=false;$('result').style.display='none';$('formMessage').className='message';},0)});
-$('clearHistory').addEventListener('click',()=>{try{localStorage.removeItem('vxra_history')}catch(e){}loadHistory()});
-function beginRedirect(target){if(!validHttp(target)){message($('gateMessage'),'El destino no es válido.');return}creator.style.display='none';gate.style.display='none';loading.style.display='block';let n=5;$('count').textContent=n;const timer=setInterval(()=>{n--;$('count').textContent=n;if(n<=0){clearInterval(timer);location.replace(target)}},1000)}
-const params=new URLSearchParams(location.search);
-if(params.get('p')==='1'&&params.has('s')&&params.has('i')&&params.has('c')){
- creator.style.display='none';gate.style.display='block';
- $('unlock').addEventListener('click',async()=>{const pw=$('unlockPassword').value;if(!pw){message($('gateMessage'),'Introduce la contraseña para continuar.');return}const btn=$('unlock');btn.disabled=true;btn.textContent='VERIFICANDO...';try{const target=await decryptDestination({s:params.get('s'),i:params.get('i'),c:params.get('c')},pw);beginRedirect(target)}catch(e){message($('gateMessage'),'Contraseña incorrecta o enlace dañado. Inténtalo de nuevo.')}finally{btn.disabled=false;btn.textContent='DESBLOQUEAR DESTINO'}});
- $('unlockPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
-}else if(params.has('u')){try{const target=dec.decode(fromB64url(params.get('u')));beginRedirect(target)}catch(e){creator.style.display='block';message($('formMessage'),'Este enlace está dañado o no es válido.')}}
-loadHistory();
+$("createForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMsg($("formMessage"));
+ const target=$("destination").value.trim(),alias=cleanAlias($("alias").value);
+ const expiryValue=$("expiry").value,expiresAt=expiryValue?new Date(expiryValue).toISOString():null;
+ if(!validHttp(target)){msg($("formMessage"),"Escribe una URL válida HTTP o HTTPS. No se permiten credenciales embebidas.");return}
+ if(!/^[A-Za-z0-9_-]{2,40}$/.test(alias)){msg($("formMessage"),"El alias debe tener entre 2 y 40 caracteres: letras, números, guion o guion bajo.");return}
+ if(links().some(x=>x.alias.toLowerCase()===alias.toLowerCase())){msg($("formMessage"),"Ese alias ya está registrado en este navegador.");return}
+ if(expiresAt&&Date.parse(expiresAt)<=Date.now()){msg($("formMessage"),"La fecha de vencimiento debe ser futura.");return}
+ const u=currentUser();
+ const item={id:uid(),alias,target,ownerId:u?.id||"guest",created:now(),expiresAt, status:"active",clicks:0,passwordHash:null};
+ const pass=$("linkPassword").value;
+ if(pass){item.passwordHash=await hashPassword(pass);item.passwordProtected=true}
+ const all=links();all.unshift(item);write(KEYS.links,all);log(alias,"Enlace creado");
+ currentShort=shortUrl(alias);$("resultUrl").href=currentShort;$("resultUrl").textContent=location.host+location.pathname+"?vxra="+alias;
+ $("resultDest").textContent="Destino: "+target+ (expiresAt?" · Vence: "+new Date(expiresAt).toLocaleString():"");
+ $("result").style.display="block";$("qrTarget").value=currentShort;
+ msg($("formMessage"),"Enlace de demostración guardado en este navegador.","ok");
+});
+$("clearCreate").addEventListener("click",()=>setTimeout(()=>{$("result").style.display="none";clearMsg($("formMessage"))},0));
+$("copyLink").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(currentShort);$("copyLink").textContent="✓ COPIADO";setTimeout(()=>$("copyLink").textContent="COPIAR ENLACE",1600)}
+ catch{prompt("Copia tu enlace:",currentShort)}
+});
+$("resultQR").addEventListener("click",()=>{$("qrTarget").value=currentShort;nav("qr");makeQR()});
+function makeQR(){
+ const v=$("qrTarget").value.trim();
+ if(!validHttp(v)){alert("Introduce una URL HTTP o HTTPS válida.");return}
+ if(typeof QRCode==="undefined"){alert("No se pudo cargar la librería QR. Comprueba tu conexión.");return}
+ const size=Number($("qrSize").value)||220,host=$("qrBox");host.innerHTML="";
+ new QRCode(host,{text:v,width:size,height:size,colorDark:$("qrDark").value,colorLight:$("qrLight").value,correctLevel:QRCode.CorrectLevel.H});
+ if($("qrLabel").value.trim()){const cap=document.createElement("div");cap.textContent=$("qrLabel").value.trim();cap.style.cssText="color:#111;font:bold 11px Arial;text-align:center;margin-top:8px";host.append(cap)}
+}
+$("makeQR").addEventListener("click",makeQR);
+$("downloadQR").addEventListener("click",()=>{
+ const canvas=$("qrBox").querySelector("canvas"),img=$("qrBox").querySelector("img"),src=canvas?canvas.toDataURL("image/png"):img?.src;
+ if(!src){alert("Primero genera un código QR.");return}
+ const a=document.createElement("a");a.href=src;a.download="vxra-qr.png";a.click();
+});
+function renderLinks(){
+ const q=$("linkSearch").value.trim().toLowerCase(),filter=$("linkFilter").value,all=links();
+ const visible=all.filter(x=>(x.ownerId==="guest"||x.ownerId===session()||!currentUser())&&(`${x.alias} ${x.target}`).toLowerCase().includes(q))
+ .filter(x=>filter==="all"||(filter==="expired"?expired(x):filter==="paused"?x.status==="paused":active(x)));
+ const body=$("linksRows");body.replaceChildren();
+ visible.forEach(x=>{
+  const tr=document.createElement("tr");
+  const a=document.createElement("td");a.textContent=x.alias;const small=document.createElement("div");small.className="helper";small.textContent=x.target;a.append(small);
+  const st=document.createElement("td");st.textContent=expired(x)?"VENCIDO":x.status==="paused"?"PAUSADO":"ACTIVO";
+  const c=document.createElement("td");c.textContent=x.clicks||0;
+  const ex=document.createElement("td");ex.textContent=x.expiresAt?new Date(x.expiresAt).toLocaleString():"Sin fecha";
+  const ops=document.createElement("td");
+  const edit=document.createElement("button");edit.className="smallbtn";edit.textContent="EDITAR";edit.onclick=()=>editLink(x.id);
+  const toggle=document.createElement("button");toggle.className="smallbtn";toggle.textContent=x.status==="paused"?"ACTIVAR":"PAUSAR";toggle.onclick=()=>toggleLink(x.id);
+  const del=document.createElement("button");del.className="smallbtn dangerbtn";del.textContent="BORRAR";del.onclick=()=>deleteLink(x.id);
+  ops.append(edit,toggle,del);tr.append(a,st,c,ex,ops);body.append(tr);
+ });
+ if(!visible.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No hay enlaces para mostrar.";tr.append(td);body.append(tr)}
+}
+function editLink(id){
+ const all=links(),x=all.find(y=>y.id===id);if(!x)return;
+ const target=prompt("Nuevo destino:",x.target);if(target===null)return;
+ if(!validHttp(target.trim())){alert("URL no válida.");return}
+ const alias=prompt("Nuevo alias (deja igual para conservarlo):",x.alias);if(alias===null)return;
+ const next=cleanAlias(alias);
+ if(!/^[A-Za-z0-9_-]{2,40}$/.test(next)){alert("Alias no válido.");return}
+ if(all.some(y=>y.id!==id&&y.alias.toLowerCase()===next.toLowerCase())){alert("Alias duplicado.");return}
+ x.target=target.trim();x.alias=next;write(KEYS.links,all);log(next,"Enlace editado");renderLinks();
+}
+function toggleLink(id){const all=links(),x=all.find(y=>y.id===id);if(!x)return;x.status=x.status==="paused"?"active":"paused";write(KEYS.links,all);log(x.alias,x.status==="paused"?"Enlace pausado":"Enlace activado");renderLinks()}
+function deleteLink(id){const all=links(),x=all.find(y=>y.id===id);if(!x||!confirm("¿Eliminar "+x.alias+"?"))return;write(KEYS.links,all.filter(y=>y.id!==id));log(x.alias,"Enlace eliminado");renderLinks()}
+$("linkSearch").addEventListener("input",renderLinks);$("linkFilter").addEventListener("change",renderLinks);
+function renderAnalytics(){
+ const all=links(),total=all.reduce((n,x)=>n+(x.clicks||0),0),activeCount=all.filter(active).length;
+ $("statTotal").textContent=all.length;$("statActive").textContent=activeCount;$("statClicks").textContent=total;$("statOwners").textContent=users().length;
+ const bars=$("analyticsBars");bars.replaceChildren();
+ const top=[...all].sort((a,b)=>(b.clicks||0)-(a.clicks||0)).slice(0,8),max=Math.max(1,...top.map(x=>x.clicks||0));
+ if(!top.length){bars.textContent="Todavía no hay enlaces registrados.";bars.className="helper"}
+ top.forEach(x=>{const wrap=document.createElement("div");wrap.className="kpi";const label=document.createElement("div");label.textContent=x.alias+" · "+(x.clicks||0)+" visitas";const bar=document.createElement("div");bar.className="bar";const i=document.createElement("i");i.style.width=((x.clicks||0)/max*100)+"%";bar.append(i);wrap.append(label,bar);bars.append(wrap)});
+ const body=$("eventRows");body.replaceChildren();
+ events().slice(0,30).forEach(x=>{const tr=document.createElement("tr");[new Date(x.at).toLocaleString(),x.alias,x.event].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});body.append(tr)});
+ if(!body.children.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="Sin actividad todavía.";tr.append(td);body.append(tr)}
+}
+async function hashPassword(value){
+ if(!crypto?.subtle)throw new Error("Web Crypto no disponible. Abre esta demo en un contexto seguro (HTTPS o localhost).");
+ const data=new TextEncoder().encode(value),digest=await crypto.subtle.digest("SHA-256",data);
+ return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function accountTab(tab){
+ document.querySelectorAll("[data-account-tab]").forEach(b=>b.classList.toggle("active",b.dataset.accountTab===tab));
+ $("loginForm").classList.toggle("hidden",tab!=="login");$("registerForm").classList.toggle("hidden",tab!=="register");
+}
+document.querySelectorAll("[data-account-tab]").forEach(b=>b.addEventListener("click",()=>accountTab(b.dataset.accountTab)));
+async function register(){
+ const name=$("regName").value.trim(),email=$("regEmail").value.trim().toLowerCase(),password=$("regPassword").value;
+ clearMsg($("registerMessage"));
+ if(name.length<2||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<8){msg($("registerMessage"),"Completa nombre, correo válido y contraseña de al menos 8 caracteres.");return}
+ if(users().some(u=>u.email===email)){msg($("registerMessage"),"Ya existe una cuenta local con ese correo.");return}
+ try{const all=users();all.push({id:uid(),name,email,passwordHash:await hashPassword(password),created:now()});write(KEYS.users,all);log("—","Cuenta local creada");msg($("registerMessage"),"Cuenta creada. Ya puedes iniciar sesión.","ok");accountTab("login");$("loginEmail").value=email;$("regPassword").value=""}
+ catch(e){msg($("registerMessage"),e.message)}
+}
+async function login(){
+ const email=$("loginEmail").value.trim().toLowerCase(),password=$("loginPassword").value;clearMsg($("loginMessage"));
+ try{const hash=await hashPassword(password),u=users().find(x=>x.email===email&&x.passwordHash===hash);
+ if(!u){msg($("loginMessage"),"Correo o contraseña incorrectos.");return}
+ sessionStorage.setItem(KEYS.session,u.id);refreshHeader();renderAccount();log("—","Inicio de sesión local");
+ }catch(e){msg($("loginMessage"),e.message)}
+}
+$("registerBtn").addEventListener("click",register);$("loginBtn").addEventListener("click",login);
+$("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+function renderAccount(){
+ const u=currentUser();$("signedOut").classList.toggle("hidden",!!u);$("signedIn").classList.toggle("hidden",!u);
+ if(u){$("profileName").textContent=u.name;$("profileEmail").textContent=u.email}
+ refreshHeader();
+}
+$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem(KEYS.session);renderAccount();log("—","Cierre de sesión local")});
+$("goAccount").addEventListener("click",()=>nav("account"));
+function renderAdmin(){
+ const u=currentUser(),allowed=!!u;
+ $("adminGate").classList.toggle("hidden",allowed);$("adminContent").classList.toggle("hidden",!allowed);if(!allowed)return;
+ const all=links();$("adminLinks").textContent=all.length;$("adminClicks").textContent=all.reduce((n,x)=>n+(x.clicks||0),0);
+ $("adminUsers").textContent=users().length;$("adminExpired").textContent=all.filter(expired).length;
+ const body=$("adminRows");body.replaceChildren();
+ all.forEach(x=>{const tr=document.createElement("tr");[ownerName(x.ownerId),x.alias,x.target,x.clicks||0,expired(x)?"VENCIDO":x.status==="paused"?"PAUSADO":"ACTIVO"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});body.append(tr)});
+ if(!body.children.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="Sin enlaces.";tr.append(td);body.append(tr)}
+}
+function download(name,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("exportCSV").addEventListener("click",()=>{
+ const rows=[["alias","destino","creado","vence","estado","visitas","propietario"],...links().map(x=>[x.alias,x.target,x.created,x.expiresAt||"",expired(x)?"expired":x.status,x.clicks||0,ownerName(x.ownerId)])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ download("vxra-v3pro-enlaces.csv","\ufeff"+csv,"text/csv;charset=utf-8");
+});
+$("exportJSON").addEventListener("click",()=>download("vxra-v3pro-backup.json",JSON.stringify({links:links(),users:users(),events:events(),exportedAt:now()},null,2),"application/json"));
+$("clearEvents").addEventListener("click",()=>{if(confirm("¿Borrar todos los eventos locales?")){write(KEYS.events,[]);renderAdmin();}});
+function loadTheme(){const c=localStorage.getItem(KEYS.theme)||"#9565ff";$("accentColor").value=c;document.documentElement.style.setProperty("--purple",c)}
+$("saveTheme").addEventListener("click",()=>{const c=$("accentColor").value;localStorage.setItem(KEYS.theme,c);document.documentElement.style.setProperty("--purple",c);msg($("themeMessage"),"Tema guardado en este navegador.","ok")});
+$("resetTheme").addEventListener("click",()=>{localStorage.removeItem(KEYS.theme);loadTheme();msg($("themeMessage"),"Colores originales restaurados.","ok")});
+$("eraseAll").addEventListener("click",()=>{if(!confirm("Esto eliminará enlaces, cuentas, eventos y tema guardados en este navegador. ¿Continuar?"))return;Object.values(KEYS).forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)});location.href=location.pathname});
+const api={
+ list:()=>links().map(({passwordHash,...x})=>x),
+ get:alias=>{const x=links().find(y=>y.alias===alias);if(!x)return null;const {passwordHash,...safe}=x;return safe},
+ create:({alias,target,expiresAt=null}={})=>{
+  alias=cleanAlias(String(alias||""));target=String(target||"").trim();
+  if(!/^[A-Za-z0-9_-]{2,40}$/.test(alias))throw new Error("Alias inválido");
+  if(!validHttp(target))throw new Error("Destino HTTP/HTTPS inválido");
+  if(links().some(x=>x.alias.toLowerCase()===alias.toLowerCase()))throw new Error("Alias duplicado");
+  if(expiresAt&&(!Number.isFinite(Date.parse(expiresAt))||Date.parse(expiresAt)<=Date.now()))throw new Error("Vencimiento inválido");
+  const x={id:uid(),alias,target,ownerId:currentUser()?.id||"guest",created:now(),expiresAt,status:"active",clicks:0,passwordHash:null};
+  const all=links();all.unshift(x);write(KEYS.links,all);log(alias,"Creado desde API local");return api.get(alias);
+ },
+ remove:alias=>{const all=links(),next=all.filter(x=>x.alias!==alias);if(next.length===all.length)return false;write(KEYS.links,next);log(alias,"Eliminado desde API local");return true}
+};
+window.VXRA_API=Object.freeze(api);
+$("apiList").addEventListener("click",()=>$("apiOutput").textContent=JSON.stringify(api.list(),null,2));
+$("apiCreate").addEventListener("click",()=>{
+ try{const alias="demo-"+Math.random().toString(36).slice(2,7);$("apiOutput").textContent=JSON.stringify(api.create({alias,target:"https://example.com"}),null,2)}
+ catch(e){$("apiOutput").textContent=e.message}
+});
+function resolveDemo(){
+ const alias=new URLSearchParams(location.search).get("vxra");if(!alias)return;
+ const x=links().find(y=>y.alias===alias);
+ const page=(title,body)=>{document.body.innerHTML='<main style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;background:#080914;color:#f4f6ff;font-family:system-ui"><div style="max-width:480px"><div style="font-size:13px;letter-spacing:2px;color:#35d9f5">GRUPO VEXORA GUATEMALA</div><h1 style="font-size:29px">'+title+'</h1><p style="color:#9aa4bf">'+body+'</p><a href="'+location.pathname+'" style="color:#35d9f5">Volver a VXRA.DE</a></div></main>'};
+ if(!x){page("Enlace no encontrado","Este alias no existe en el almacenamiento local de este navegador.");return}
+ if(expired(x)){page("Enlace vencido","El periodo de disponibilidad de este enlace ha terminado.");return}
+ if(x.status==="paused"){page("Enlace pausado","El propietario ha pausado temporalmente este enlace.");return}
+ if(x.passwordProtected){
+  document.body.innerHTML='<main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#080914;color:#f4f6ff;font-family:system-ui"><form id="unlock" style="max-width:380px;width:100%;background:#111426;padding:25px;border:1px solid #45406c;border-radius:18px"><p style="color:#35d9f5">GRUPO VEXORA GUATEMALA</p><h2>Enlace protegido</h2><input id="unlockPass" type="password" placeholder="Contraseña" style="width:100%;padding:13px;background:#090c19;color:white;border:1px solid #363b59;border-radius:9px"><button style="margin-top:12px;padding:12px;width:100%;border:0;border-radius:9px;background:linear-gradient(100deg,#713be5,#247fc5);color:white;font-weight:bold">CONTINUAR</button><p id="unlockError" style="color:#ff7893;font-size:12px"></p></form></main>';
+  $("unlock").addEventListener("submit",async e=>{e.preventDefault();if(await hashPassword($("unlockPass").value)===x.passwordHash){x.clicks=(x.clicks||0)+1;write(KEYS.links,links());log(alias,"Visita registrada");location.replace(x.target)}else $("unlockError").textContent="Contraseña incorrecta.";});
+  return;
+ }
+ x.clicks=(x.clicks||0)+1;write(KEYS.links,links());log(alias,"Visita registrada");
+ document.body.innerHTML='<main style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;background:#080914;color:#f4f6ff;font-family:system-ui"><div><div style="font-size:13px;letter-spacing:2px;color:#35d9f5">GRUPO VEXORA GUATEMALA</div><h1 style="font-size:30px">Conectando con tu destino...</h1><p style="color:#9aa4bf">VXRA.DE · LINK DELIVERY SYSTEM</p><div style="width:54px;height:54px;border:3px solid #333;border-top-color:#35d9f5;border-radius:50%;margin:25px auto;animation:s .8s linear infinite"></div><style>@keyframes s{to{transform:rotate(360deg)}}</style></div></main>';
+ setTimeout(()=>location.replace(x.target),900);
+}
+loadTheme();renderAccount();resolveDemo();
+})();
 </script>
 </body>
 </html>
